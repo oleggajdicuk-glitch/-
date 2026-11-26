@@ -7,19 +7,15 @@
   <title>Go Kitsman — Офіційний туристичний гід містом Кіцмань | Буковина</title>
   <meta name="description" content="Офіційний туристичний гід та портал міста Кіцмань (Чернівецька область, Буковина): повноширинний фотослайдер, відео про місто, інтерактивна карта пам’яток, віртуальна прогулянка 360° у стилі GeoGuessr та обрані локації.">
 
-  <!-- Google Fonts: Cormorant Garamond & Playfair Display (Serif) + Montserrat & Manrope (Sans-serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 
-  <!-- Local Leaflet 1.9.4 Assets (offline/guaranteed) -->
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <script src="vendor/leaflet/leaflet.js"></script>
 
-  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- Scripts -->
   <script src="js/vendor/three.min.js" defer></script>
   <script src="js/vendor/OrbitControls.js" defer></script>
   <script src="js/vendor/GLTFLoader.js" defer></script>
@@ -30,25 +26,22 @@
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Перейти до основного змісту</a>
 
-  <!-- =========================================================================
-       2. ШАПКА САЙТУ (HEADER) В СТИЛІ GO CHERNIVTSI
-       ========================================================================= -->
   <header class="site-header" id="top">
     <div class="header-inner">
-      <!-- Зліва: Мінімалістичний логотип у вигляді чорного піна з архітектурним силуетом Кіцманя -->
+
       <a href="#top" class="brand" aria-label="Go Kitsman — на початок сторінки">
         <span class="brand-pin-wrap" aria-hidden="true">
           <svg class="brand-pin-icon" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Чорний пін карти -->
+
             <path d="M17 0C7.611 0 0 7.611 0 17c0 12.3 15.1 23.3 15.7 23.8.38.28.85.42 1.3.42s.92-.14 1.3-.42C18.9 40.3 34 29.3 34 17 34 7.611 26.389 0 17 0z" fill="#1E1E1E"/>
-            <!-- Білий силует архітектури Кіцманя: ратуша з годинниковою вежею та карнизом -->
+
             <path d="M17 5.5l-4 4.2h2.2V17h3.6V9.7H21L17 5.5z" fill="#FFFFFF"/>
             <rect x="10.5" y="16.5" width="13" height="6.5" rx="0.5" fill="#FFFFFF"/>
-            <!-- Арочні віконця в контурі -->
+
             <rect x="12" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
             <rect x="16.1" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
             <rect x="20.2" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
-            <!-- Делікатний теракотовий акцентний циферблат годинника -->
+
             <circle cx="17" cy="12.2" r="1.3" fill="#C48B74"/>
           </svg>
         </span>
@@ -58,7 +51,6 @@
         </span>
       </a>
 
-      <!-- По центру: Меню ВЕЛИКИМИ ЛІТЕРАМИ без засічок (Montserrat) -->
       <nav class="primary-nav" id="primary-nav" aria-label="Основна навігація">
         <ul class="nav-links">
           <li><a href="#map-explorer" class="nav-link">КАРТА</a></li>
@@ -69,9 +61,8 @@
         </ul>
       </nav>
 
-      <!-- Справа: Перемикач мови, Обране (heart) з лічильником, Пошук (лупа) -->
       <div class="header-actions">
-        <!-- Перемикач мови -->
+
         <div class="lang-switch-dropdown" id="lang-dropdown">
           <button type="button" class="lang-btn" id="lang-btn" aria-expanded="false" aria-haspopup="listbox">
             <span>UKR</span>
@@ -83,7 +74,6 @@
           </ul>
         </div>
 
-        <!-- Контурне сердечко «Обране» з лічильником збережених місць -->
         <button type="button" class="header-action-btn" id="header-fav-btn" aria-label="Збережені локації (0)" title="Збережені пам’ятки">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -91,7 +81,6 @@
           <span class="fav-badge" id="fav-counter">0</span>
         </button>
 
-        <!-- Іконка пошуку (лупа) -->
         <button type="button" class="header-action-btn" id="header-search-btn" aria-label="Пошук локацій та пам’яток Кіцманя" title="Швидкий пошук">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7.5"/>
@@ -99,7 +88,6 @@
           </svg>
         </button>
 
-        <!-- Мобільна кнопка меню (гамбургер) -->
         <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Відкрити головне меню">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="6" x2="21" y2="6"/>
@@ -113,12 +101,9 @@
 
   <main id="main-content" tabindex="-1">
 
-    <!-- =========================================================================
-         3. ПЕРШИЙ ЕКРАН (HERO-СЛАЙДЕР НА 5 СЛАЙДІВ З АВТОПЕРЕМИКАННЯМ)
-         ========================================================================= -->
     <section class="hero-slider-section" id="hero-slider-section" aria-label="Головний фотослайдер міста Кіцмань">
       <div class="hero-slider" id="hero-slider">
-        <!-- Слайди з високою якістю фото, темним затемненням та центрованим заголовком -->
+
         <div class="hero-slide is-active" style="background-image: url('images/kitsman-hero.jpg');" data-index="0" role="group" aria-roledescription="slide" aria-label="1 з 5: Кіцманська міська рада">
           <div class="slide-overlay"></div>
           <div class="slide-content">
@@ -185,7 +170,6 @@
         </div>
       </div>
 
-      <!-- Індикатори слайдів по центру внизу (активний білий, неактивні контурні) -->
       <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Вибір слайда">
         <button type="button" class="hero-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Слайд 1"></button>
         <button type="button" class="hero-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Слайд 2"></button>
@@ -194,7 +178,6 @@
         <button type="button" class="hero-dot" data-slide="4" role="tab" aria-selected="false" aria-label="Слайд 5"></button>
       </div>
 
-      <!-- 4 швидкі напівпрозорі картки внизу слайдера (як на 1-му скріншоті Go Chernivtsi) -->
       <div class="hero-split-cards">
         <a href="#day-route" class="split-card">
           <span class="split-card-num">01</span>
@@ -222,22 +205,19 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         4. БЛОК ІЗ ЦИФРАМИ ОДРАЗУ ПІД СЛАЙДЕРОМ (#F6F5F3)
-         ========================================================================= -->
     <section class="key-facts-section" id="key-facts" aria-labelledby="facts-heading">
       <div class="container">
         <h2 id="facts-heading" class="visually-hidden">Ключові факти про місто Кіцмань</h2>
         <div class="facts-triplet">
-          <!-- 1) Маршрут з пінами: 10+ знакові місця -->
+
           <div class="fact-card">
             <div class="fact-icon-wrap" aria-hidden="true">
               <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <!-- Тонкий темний графітовий контур карти та маршруту -->
+
                 <path d="M8 38l10-5 12 5 10-5v-24l-10 5-12-5-10 5v24z" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M18 33V9" stroke="#1E1E1E" stroke-width="1.6" stroke-dasharray="3 3"/>
                 <path d="M30 38V14" stroke="#1E1E1E" stroke-width="1.6" stroke-dasharray="3 3"/>
-                <!-- Теракотовий акцентний пін #C48B74 -->
+
                 <circle cx="24" cy="18" r="4.5" fill="#C48B74" stroke="#1E1E1E" stroke-width="1.8"/>
                 <circle cx="24" cy="18" r="1.5" fill="#FFFFFF"/>
               </svg>
@@ -246,14 +226,13 @@
             <p class="fact-label">Історичних пам’яток, ліцеїв і локацій на інтерактивній карті</p>
           </div>
 
-          <!-- 2) Історична будівля з колонами: 1413 рік -->
           <div class="fact-card">
             <div class="fact-icon-wrap" aria-hidden="true">
               <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <!-- Фронтон будівлі з теракотовою деталлю -->
+
                 <path d="M6 19L24 8l18 11H6z" stroke="#1E1E1E" stroke-width="1.8" stroke-linejoin="round"/>
                 <path d="M24 12.5l-4 3.5h8l-4-3.5z" fill="#C48B74"/>
-                <!-- Колони та основа -->
+
                 <line x1="12" y1="19" x2="12" y2="35" stroke="#1E1E1E" stroke-width="1.8"/>
                 <line x1="20" y1="19" x2="20" y2="35" stroke="#1E1E1E" stroke-width="1.8"/>
                 <line x1="28" y1="19" x2="28" y2="35" stroke="#1E1E1E" stroke-width="1.8"/>
@@ -265,16 +244,15 @@
             <p class="fact-label">Рік першої писемної згадки в грамоті Олександра Доброго</p>
           </div>
 
-          <!-- 3) Календар / культура / музика: 610+ років -->
           <div class="fact-card">
             <div class="fact-icon-wrap" aria-hidden="true">
               <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <!-- Календарний контур -->
+
                 <rect x="8" y="11" width="32" height="30" rx="3" stroke="#1E1E1E" stroke-width="1.8"/>
                 <line x1="8" y1="19" x2="40" y2="19" stroke="#1E1E1E" stroke-width="1.8"/>
                 <line x1="16" y1="7" x2="16" y2="13" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round"/>
                 <line x1="32" y1="7" x2="32" y2="13" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round"/>
-                <!-- Теракотовий значок скрипкового ключа / зірочки #C48B74 -->
+
                 <circle cx="24" cy="29" r="4.5" fill="#C48B74" stroke="#1E1E1E" stroke-width="1.6"/>
                 <path d="M24 26.5v5M21.5 29h5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
               </svg>
@@ -286,9 +264,6 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         5. ВІДЕО-ПРЕЗЕНТАЦІЯ МІСТА
-         ========================================================================= -->
     <section class="video-section" id="video-showcase" aria-labelledby="video-heading">
       <div class="container">
         <div class="section-heading-center">
@@ -302,10 +277,10 @@
 
         <div class="video-embed-card">
           <div class="video-responsive-wrap" id="video-player-container">
-            <!-- Інтерактивна обкладинка-плеєр (працює завжди без помилки 153) -->
+
             <div class="video-facade" id="video-facade" style="background-image: url('images/video-thumb.jpg');" role="button" tabindex="0" aria-label="Відтворити відео про місто Кіцмань">
               <div class="facade-overlay"></div>
-              
+
               <div class="facade-badge top-left">
                 <span class="facade-dot"></span>
                 <span>TimePRO.TV • 4K ULTRA HD</span>
@@ -314,7 +289,6 @@
                 <span>07:42</span>
               </div>
 
-              <!-- Велика кнопка Play у фірмовому стилі YouTube -->
               <button type="button" class="facade-play-btn" id="facade-play-btn" aria-label="Дивитися відео">
                 <svg viewBox="0 0 68 48" width="68" height="48">
                   <path class="play-btn-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#FF0000"/>
@@ -328,7 +302,6 @@
               </div>
             </div>
 
-            <!-- Контейнер для вбудованого iframe (активується при кліку на HTTP) -->
             <div id="video-iframe-slot" class="video-iframe-slot" hidden></div>
           </div>
 
@@ -357,9 +330,6 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         6. ГОЛОВНИЙ БЛОК: ІНТЕРАКТИВНА КАРТА ТА ПРОГУЛЯНКА 360° (ЗБЕРЕЖЕНО!)
-         ========================================================================= -->
     <section class="explorer-section" id="map-explorer" aria-labelledby="explorer-heading">
       <div class="container">
         <div class="section-heading-center">
@@ -371,7 +341,6 @@
           </p>
         </div>
 
-        <!-- Перемикач режиму: Інтерактивна карта ↔ Прогулянка вулицями 360° -->
         <div class="explorer-mode-bar">
           <div class="mode-switch" role="tablist" aria-label="Режими дослідження Кіцманя">
             <button type="button" role="tab" id="tab-map" class="mode-tab is-active" aria-selected="true" tabindex="0">
@@ -389,9 +358,8 @@
           </div>
         </div>
 
-        <!-- ПАНЕЛЬ 1: ІНТЕРАКТИВНА КАРТА LEAFLET.JS (ESRI WORLD STREET MAP) -->
         <div id="panel-map" class="explorer-panel" role="tabpanel" aria-labelledby="tab-map">
-          <!-- Панель фільтрів та інструментів карти -->
+
           <div class="map-toolbar">
             <div class="filter-group" role="group" aria-label="Фільтр локацій за категоріями">
               <button type="button" class="filter-chip is-active" data-category="all" aria-pressed="true">
@@ -443,7 +411,6 @@
               <div class="map-quick-strip" aria-label="Швидкий вибір локації" id="map-quick-strip"></div>
             </div>
 
-            <!-- БІЧНА ПАНЕЛЬ (DRAWER) ДЛЯ ОПИСУ ПАМ’ЯТКИ -->
             <aside id="place-drawer" class="place-drawer" aria-hidden="true" aria-label="Детальна інформація про пам’ятку" inert>
               <div class="drawer-header">
                 <span class="drawer-cat-pill" id="drawer-category">Категорія</span>
@@ -458,15 +425,12 @@
                 <h3 id="drawer-title" class="drawer-title">Назва локації</h3>
                 <p id="drawer-address" class="drawer-address">Адреса в місті Кіцмань</p>
 
-                <!-- Перевірені контакти та графік роботи (виводяться за наявності) -->
                 <div id="drawer-meta-grid" class="drawer-meta-grid" hidden></div>
 
-                <!-- Фотографія пам'ятки -->
                 <figure class="drawer-photo-wrap">
                   <img id="drawer-photo-img" src="images/kitsman-hero.jpg" alt="Фото пам’ятки" class="drawer-photo">
                 </figure>
 
-                <!-- Опис та факти -->
                 <div class="drawer-section">
                   <h4 class="drawer-subheading">Про локацію</h4>
                   <p id="drawer-description" class="drawer-text"></p>
@@ -482,7 +446,6 @@
                 </div>
               </div>
 
-              <!-- Кнопки дій у панелі -->
               <div class="drawer-actions">
                 <button type="button" class="btn btn-primary btn-block" id="drawer-streetview-btn">
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -507,10 +470,9 @@
           </div>
         </div>
 
-        <!-- ПАНЕЛЬ 2: ПРОГУЛЯНКА ВУЛИЦЯМИ 360° (GEOGUESSR-СТИЛЬ З МІНІ-КАРТОЮ В КУТКУ) -->
         <div id="panel-streetview" class="explorer-panel" role="tabpanel" aria-labelledby="tab-streetview" hidden>
           <div class="geoguessr-shell">
-            <!-- Верхня панель телепортації та інформації -->
+
             <div class="geoguessr-topbar">
               <div class="sv-current-pill">
                 <span class="sv-dot" aria-hidden="true"></span>
@@ -534,13 +496,11 @@
               </div>
             </div>
 
-            <!-- Горизонтальна стрічка телепортації до локацій міста -->
             <div class="sv-teleport-strip" aria-label="Телепортація вулицями міста">
               <span class="sv-strip-label">Локації для прогулянки:</span>
               <div class="sv-teleport-scroll" id="sv-teleport-list"></div>
             </div>
 
-            <!-- Сцена 360° + плаваюча міні-карта в лівому нижньому куті (як у GeoGuessr!) -->
             <div class="geoguessr-stage">
               <iframe
                 id="streetview-iframe"
@@ -551,10 +511,8 @@
                 referrerpolicy="no-referrer-when-downgrade">
               </iframe>
 
-              <!-- Контейнер для нативного Google Maps API (якщо введено ключ) -->
               <div id="gmp-streetview-pano" class="gmp-pano-container" hidden></div>
 
-              <!-- Плаваюча міні-карта в лівому нижньому куті -->
               <div class="geoguessr-minimap" id="geoguessr-minimap">
                 <div class="minimap-toolbar">
                   <span class="minimap-title">Натисніть на вулицю → телепорт 360°</span>
@@ -575,9 +533,6 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         7. БЛОК «ЧИМ ПИШАЄТЬСЯ КІЦМАНЬ» (СПАДЩИНА ТА ІВАСЮК)
-         ========================================================================= -->
     <section class="editorial-section" id="pride" aria-labelledby="pride-heading">
       <div class="container">
         <div class="editorial-grid">
@@ -613,9 +568,6 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         8. ХРОНОЛОГІЯ МІСТА (ВІД 1413 РОКУ ДО СЬОГОДЕННЯ)
-         ========================================================================= -->
     <section class="timeline-section" id="chronology" aria-labelledby="chronology-heading">
       <div class="container">
         <div class="section-heading-center">
@@ -645,9 +597,6 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         9. МІНІ-МАРШРУТ «КІЦМАНЬ ЗА 1 ДЕНЬ»
-         ========================================================================= -->
     <section class="route-section" id="day-route" aria-labelledby="route-heading">
       <div class="container">
         <div class="section-heading-center">
@@ -663,9 +612,6 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         7. ТЕМАТИЧНІ СТОРІНКИ КРАЄЗНАВСТВА: ЛІЦЕЙ, ДУЕТ «ПИСАНКА», РОДИНА ІВАСЮКІВ
-         ====================================================================== -->
     <section class="heritage-pages-section" id="heritage-pages" aria-labelledby="heritage-heading">
       <div class="container">
         <div class="section-heading-center">
@@ -726,9 +672,6 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         8. ІНТЕРАКТИВНІ 3D-МОДЕЛІ КІЦМАНЯ (ВОЛОДИМИР ІВАСЮК + КІЦМАНСЬКИЙ ЛІЦЕЙ)
-         ====================================================================== -->
     <section class="models3d-section" id="models-3d" aria-labelledby="models3d-heading">
       <div class="container">
         <div class="section-heading-center">
@@ -785,9 +728,6 @@
     </section>
   </main>
 
-  <!-- =========================================================================
-       МОДАЛЬНЕ ВІКНО «ОБРАНЕ» (ЗБЕРЕЖЕНІ МІСЦЯ КОРИСТУВАЧА)
-       ========================================================================= -->
   <dialog class="modal-dialog" id="fav-modal" aria-labelledby="fav-modal-title">
     <div class="modal-content">
       <div class="modal-header">
@@ -805,9 +745,6 @@
     </div>
   </dialog>
 
-  <!-- =========================================================================
-       МОДАЛЬНЕ ВІКНО ПОШУКУ (ЛУПА)
-       ========================================================================= -->
   <dialog class="modal-dialog" id="search-modal" aria-labelledby="search-modal-title">
     <div class="modal-content modal-content--search">
       <div class="modal-header">
@@ -824,9 +761,6 @@
     </div>
   </dialog>
 
-  <!-- =========================================================================
-       МОДАЛЬНЕ ВІКНО НАЛАШТУВАННЯ GOOGLE MAPS API KEY (ОПЦІОНАЛЬНО)
-       ========================================================================= -->
   <dialog class="modal-dialog" id="gmaps-api-dialog" aria-labelledby="api-dialog-title">
     <div class="modal-content">
       <div class="modal-header">
@@ -852,9 +786,6 @@
     </div>
   </dialog>
 
-  <!-- =========================================================================
-       COOKIE-ПОВІДОМЛЕННЯ ВНИЗУ (ЯК НА TRAVEL.CHERNIVTSI.UA)
-       ========================================================================= -->
   <div class="cookie-banner" id="cookie-banner">
     <div class="container cookie-inner">
       <p class="cookie-text">
@@ -864,9 +795,6 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       ФУТЕР САЙТУ В СТИЛІ ОФІЦІЙНОГО ТУРИСТИЧНОГО ПОРТАЛУ
-       ========================================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col-brand">

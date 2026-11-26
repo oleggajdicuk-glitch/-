@@ -1,17 +1,8 @@
-/**
- * Інтерактивні 3D-моделі Go Kitsman на базі Three.js:
- * 1) Високодеталізована архітектурна 3D-модель ОЗ «Кіцманський ліцей» (вул. І. Миколайчука, 5)
- *    — з вальмовими чотирисхилими дахами, цегляними швами, водостоками, березами та вечірнім світлом.
- * 2) Справжня високополігональна (292 584 трикутники) 3D-скульптура Володимира Івасюка в повний зріст
- *    із запеченим ZBrush-затіненням складок одягу, піджаком на плечі, травинками та кам’яним постаментом.
- */
+
 (function () {
   if (!window.THREE) return;
   const THREE = window.THREE;
 
-  // ===========================================================================
-  // СТУДІЙНА ENV-КАРТА (PMREM) ДЛЯ БРОНЗИ ТА ДЗЕРКАЛЬНОГО СКЛА
-  // ===========================================================================
   function createStudioEnvironment(renderer) {
     if (!THREE.PMREMGenerator) return null;
     try {
@@ -54,9 +45,6 @@
     }
   }
 
-  // ===========================================================================
-  // ПРОЦЕДУРНІ ТЕКСТУРИ ВИСОКОЇ ЧІТКОСТІ
-  // ===========================================================================
   function createBrickMaps() {
     const size = 512;
     const colorCanvas = document.createElement('canvas');
@@ -337,29 +325,28 @@
     return tex;
   }
 
-  // Вальмовий чотирисхилий дах із коректними UV-координатами шиферу
   function makeHipRoofMesh(width, depth, height, mat, ridgeMat) {
     const hw = width / 2;
     const hd = depth / 2;
     const ridgeHalf = Math.max(0.2, (depth - width) / 2);
 
     const pts = [
-      [-hw, 0, hd],     // 0: front-left
-      [hw, 0, hd],      // 1: front-right
-      [hw, 0, -hd],     // 2: back-right
-      [-hw, 0, -hd],    // 3: back-left
-      [0, height, ridgeHalf],  // 4: ridge front
-      [0, height, -ridgeHalf]  // 5: ridge back
+      [-hw, 0, hd],
+      [hw, 0, hd],
+      [hw, 0, -hd],
+      [-hw, 0, -hd],
+      [0, height, ridgeHalf],
+      [0, height, -ridgeHalf]
     ];
 
     const triIdx = [
-      // Left slope
+
       0, 3, 5, 0, 5, 4,
-      // Right slope
+
       1, 4, 5, 1, 5, 2,
-      // Front hip triangle
+
       0, 4, 1,
-      // Back hip triangle
+
       2, 5, 3
     ];
 
@@ -378,7 +365,6 @@
       let b = pts[triIdx[i + 1]];
       let c = pts[triIdx[i + 2]];
 
-      // Гарантуємо правильний зовнішній обхід вершин (щоб усі схили дивились назовні, а не всередину даху!)
       vA.set(a[0], a[1], a[2]);
       vB.set(b[0], b[1], b[2]);
       vC.set(c[0], c[1], c[2]);
@@ -408,7 +394,6 @@
     mesh.receiveShadow = true;
     roofGroup.add(mesh);
 
-    // Конькова планка
     const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, ridgeHalf * 2 + 0.12), ridgeMat);
     ridge.position.set(0, height + 0.01, 0);
     roofGroup.add(ridge);
@@ -416,9 +401,6 @@
     return roofGroup;
   }
 
-  // ===========================================================================
-  // СЦЕНА 1: ОЗ «КІЦМАНСЬКИЙ ЛІЦЕЙ» (вул. І. Миколайчука, 5)
-  // ===========================================================================
   function buildLyceumScene(scene, renderer) {
     const root = new THREE.Group();
     const animatedHooks = [];
@@ -553,7 +535,6 @@
       return g;
     }
 
-    // 1. ЛІВИЙ 4-ПОВЕРХОВИЙ КОРПУС З ВАЛЬМОВИМ ДАХОМ І ВОДОСТОКАМИ
     const leftWing = new THREE.Group();
     leftWing.position.set(-5.7, 0.07, -0.35);
 
@@ -579,12 +560,10 @@
     lwCornice.castShadow = true;
     leftWing.add(lwCornice);
 
-    // Справжній вальмовий шиферний дах як на фото 4-поверхового корпусу!
     const lwHipRoof = makeHipRoofMesh(4.18, 9.94, 1.32, roofMat, drainMat);
     lwHipRoof.position.y = 7.30;
     leftWing.add(lwHipRoof);
 
-    // Водостічні труби на зовнішньому боці 4-поверхового крила
     [4.4, 0.0, -4.4].forEach((dz) => {
       const dp = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 7.1, 10), drainMat);
       dp.position.set(1.94, 3.6, dz);
@@ -634,7 +613,6 @@
 
     root.add(leftWing);
 
-    // 2. ЦЕНТРАЛЬНИЙ ВЕСТИБЮЛЬ З ДВОМА ТРИКУТНИМИ ФРОНТОНАМИ І СХОДАМИ
     const centerBlock = new THREE.Group();
     centerBlock.position.set(0.05, 0.07, -1.6);
 
@@ -675,7 +653,6 @@
     }
     centerBlock.add(makeEntranceDoors(-1.02), makeEntranceDoors(1.02));
 
-    // Нічні ліхтарики над двома дверима
     [-1.02, 1.02].forEach((lx) => {
       const pt = new THREE.PointLight(0xFFC16B, 0, 7);
       pt.position.set(lx, 2.85, 2.85);
@@ -812,7 +789,6 @@
 
     root.add(centerBlock);
 
-    // 3. ПРАВЕ ДВОПОВЕРХОВЕ КРИЛО З ВАЛЬМОВИМ ДАХОМ
     const rightWing = new THREE.Group();
     rightWing.position.set(5.48, 0.07, -0.35);
 
@@ -858,7 +834,6 @@
     }
     root.add(rightWing);
 
-    // 4. АЖУРНІ ПЛАКУЧІ БЕРЕЗИ (багато легких дрібних листочків на розгалужених білих гілках)
     function makeFineBirch(tx, tz, scale) {
       const tree = new THREE.Group();
       tree.position.set(tx, 0.07, tz);
@@ -948,10 +923,6 @@
     };
   }
 
-  // ===========================================================================
-  // СЦЕНА 2: ВОЛОДИМИР ІВАСЮК — 292 584-ТРИКУТНИКОВА СКУЛЬПТУРА В ПОВНИЙ ЗРІСТ
-  // Завантажується з models/ivasyuk_sculpt_final.glb (+ оффлайн fallback js/models3d-ivasyuk.js)
-  // ===========================================================================
   function decodeBase64ToArrayBuffer(b64) {
     const bin = atob(b64);
     const len = bin.length;
@@ -1026,7 +997,6 @@
       envMapIntensity: 1.05
     });
 
-    // Спільний матеріал для 292k-трикутникової скульптури (використовує запечений ZBrush Cavity AO у COLOR_0!)
     const sculptMat = new THREE.MeshStandardMaterial({
       color: 0x6A573D,
       vertexColors: true,
@@ -1035,7 +1005,6 @@
       envMapIntensity: 1.05
     });
 
-    // 1. ДІЛЯНКА БРУКІВКИ + ГРАНІТНА БРИЛА З ПУЧКАМИ ТРАВИ Й РОЗСИПОМ КАМІННЯ (поєднання обох референсів!)
     const plazaFloor = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.8, 0.16, 48), cobbleMat);
     plazaFloor.position.y = -0.08;
     plazaFloor.receiveShadow = true;
@@ -1060,7 +1029,6 @@
     boulder.receiveShadow = true;
     root.add(boulder);
 
-    // Сколоті уламки граніту й камінці на постаменті
     const stonePositions = [
       [-1.18, 0.16, 0.25, 0.55, 0.22, 0.68, 0.1, 0.4, 0.22],
       [1.15, 0.18, 0.20, 0.58, 0.24, 0.62, -0.1, -0.3, -0.24],
@@ -1081,7 +1049,6 @@
       root.add(ch);
     });
 
-    // Скульптурні пучки травинок на камені (як у референсі постаменту Шевченка!)
     const grassMat = new THREE.MeshStandardMaterial({ color: 0x627348, roughness: 0.78 });
     const grassGroups = [
       [-0.76, 0.43, 0.58],
@@ -1115,7 +1082,6 @@
     textBar.castShadow = true;
     root.add(textBar);
 
-    // 2. ЗАВАНТАЖЕННЯ ВИСОКОПОЛІГОНАЛЬНОГО 3D-МЕШУ ВОЛОДИМИРА ІВАСЮКА (292 584 ТРИКУТНИКІВ)
     const figureMount = new THREE.Group();
     figureMount.position.set(0.0, 0.545, 0.04);
     root.add(figureMount);
@@ -1129,7 +1095,6 @@
         }
       });
 
-      // Масштабуємо до натуральної скульптурної висоти 2.48 м поверх плити
       const box = new THREE.Box3().setFromObject(gltfScene);
       const size = new THREE.Vector3();
       box.getSize(size);
@@ -1165,7 +1130,7 @@
       toggleLabel: 'Стиль: ZBrush Скульпт',
       onToggle(isZBrush) {
         if (isZBrush) {
-          // Сірий скульптурний ZBrush-шейдер (як на рендері Шевченка!)
+
           scene.background = new THREE.Color(0x36373B);
           sculptMat.color.setHex(0xB8B9BC);
           sculptMat.roughness = 0.72;
@@ -1176,7 +1141,7 @@
           plinthBronzeMat.metalness = 0.04;
           grassMat.color.setHex(0x8C8E91);
         } else {
-          // Насичена оливково-золотиста патинована бронза на світлому фоні (як на фото!)
+
           scene.background = new THREE.Color(0xECE8DF);
           sculptMat.color.setHex(0x6A573D);
           sculptMat.roughness = 0.34;
@@ -1194,9 +1159,6 @@
     };
   }
 
-  // ===========================================================================
-  // ІНІЦІАЛІЗАЦІЯ КОНТЕЙНЕРІВ [data-3d-scene]
-  // ===========================================================================
   function mountScene(container) {
     const kind = container.getAttribute('data-3d-scene');
     const viewportEl = container.querySelector('.model3d-canvas-wrap');

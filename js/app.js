@@ -1,9 +1,3 @@
-/**
- * Go Kitsman — Офіційний туристичний вебпортал
- * Інтерактивні скрипти: фотослайдер, обране (favorites), живий пошук,
- * інтерактивна карта (Leaflet.js + Esri World Street Map) та
- * прогулянка 360° (GeoGuessr-стиль із плаваючою міні-картою).
- */
 
 (function () {
   'use strict';
@@ -15,7 +9,6 @@
   const FAV_STORAGE_KEY = 'kitsman_favorite_places';
   const COOKIE_STORAGE_KEY = 'kitsman_cookie_accepted';
 
-  // ---------- Іконки категорій ----------
   const CATEGORY_ICONS = {
     culture:
       '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
@@ -101,7 +94,6 @@
     return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}&heading=${h}`;
   }
 
-  // Прив'язка координат до перевіреного коридору Street View (траса М19 / вул. Незалежності)
   function snapToStreetViewCorridor(lat, lng) {
     const pts = DATA.streetViewCorridor || [];
     if (pts.length < 2) return { lat, lng, heading: 0, snapped: false };
@@ -141,7 +133,6 @@
     return { lat: bestPt.lat, lng: bestPt.lng, heading, snapped: bestDist > 0.0002 };
   }
 
-  // Базові шари карти: Esri World Street Map (гарантовано без блокувань 403)
   function createTileLayers(L) {
     const esriStreet = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
@@ -172,9 +163,6 @@
     };
   }
 
-  // =========================================================================
-  // 1. ГОЛОВНИЙ ФОТОСЛАЙДЕР HERO (НА 5 СЛАЙДІВ З АВТОПЕРЕМИКАННЯМ)
-  // =========================================================================
   const heroSliderSection = document.getElementById('hero-slider-section');
   const heroSlides = document.querySelectorAll('.hero-slide');
   const heroDots = document.querySelectorAll('.hero-dot');
@@ -202,7 +190,7 @@
     stopSlideTimer();
     slideInterval = setInterval(() => {
       showSlide(currentSlideIndex + 1);
-    }, 4500); // Кожні 4.5 секунди плавно змінюється фото
+    }, 4500);
   }
 
   function stopSlideTimer() {
@@ -230,7 +218,6 @@
     startSlideTimer();
   }
 
-  // Швидкий перехід з картки 03 до режиму Street View
   const heroToSvCard = document.getElementById('hero-to-streetview-card');
   if (heroToSvCard) {
     heroToSvCard.addEventListener('click', (e) => {
@@ -251,9 +238,6 @@
     });
   }
 
-  // =========================================================================
-  // 2. СИСТЕМА «ОБРАНЕ» (FAVORITES) З ЛІЧИЛЬНИКОМ У ШАПЦІ
-  // =========================================================================
   const favCounterEl = document.getElementById('fav-counter');
   const favModal = document.getElementById('fav-modal');
   const headerFavBtn = document.getElementById('header-fav-btn');
@@ -302,7 +286,6 @@
       favCounterEl.textContent = String(ids.length);
     }
 
-    // Оновлення тексту в Drawer, якщо він відкритий
     if (drawerFavBtn && selectedPlaceId) {
       const fav = isPlaceFavorite(selectedPlaceId);
       drawerFavBtn.classList.toggle('is-active', fav);
@@ -311,7 +294,6 @@
       }
     }
 
-    // Оновлення списку в модальному вікні
     if (favItemsList && favEmptyMsg) {
       favItemsList.innerHTML = '';
       if (ids.length === 0) {
@@ -373,9 +355,6 @@
     });
   }
 
-  // =========================================================================
-  // 3. ЖИВИЙ ПОШУК (ЛУПА)
-  // =========================================================================
   const headerSearchBtn = document.getElementById('header-search-btn');
   const searchModal = document.getElementById('search-modal');
   const closeSearchModalBtn = document.getElementById('close-search-modal');
@@ -507,9 +486,6 @@
     });
   }
 
-  // =========================================================================
-  // 4. ПЕРЕМИКАЧ МОВИ ТА МЕНЮ
-  // =========================================================================
   const langBtn = document.getElementById('lang-btn');
   const langMenu = document.getElementById('lang-menu');
   if (langBtn && langMenu) {
@@ -551,7 +527,6 @@
     });
   }
 
-  // Cookie баннер
   const cookieBanner = document.getElementById('cookie-banner');
   const cookieAcceptBtn = document.getElementById('cookie-accept-btn');
   if (cookieBanner && cookieAcceptBtn) {
@@ -566,9 +541,6 @@
     });
   }
 
-  // =========================================================================
-  // 5. РЕЖИМ ПРОГУЛЯНКИ 360° (GEOGUESSR) ТА МІНІ-КАРТА
-  // =========================================================================
   const tabMap = document.getElementById('tab-map');
   const tabStreetView = document.getElementById('tab-streetview');
   const panelMap = document.getElementById('panel-map');
@@ -635,7 +607,6 @@
     const layers = createTileLayers(L);
     layers.street.addTo(svMinimap);
 
-    // Блакитна лінія коридору Street View (як у Google Maps / GeoGuessr)
     if (DATA.streetViewCorridor) {
       L.polyline(DATA.streetViewCorridor, {
         color: '#2E8BE6',
@@ -656,7 +627,6 @@
       zIndexOffset: 1000
     }).addTo(svMinimap);
 
-    // Маркери 8 пам’яток на міні-карті
     DATA.places.forEach((place) => {
       const m = L.circleMarker([place.lat, place.lng], {
         radius: 6,
@@ -682,7 +652,6 @@
       });
     });
 
-    // Клік на міні-карті (GeoGuessr) телепортує камеру
     svMinimap.on('click', (ev) => {
       const snapped = snapToStreetViewCorridor(ev.latlng.lat, ev.latlng.lng);
       loadStreetViewPoint(
@@ -700,7 +669,6 @@
     });
   }
 
-  // Google Maps JS API динамічний завантажувач (опціонально)
   function ensureGoogleMapsLoaded(apiKey) {
     if (window.google && window.google.maps && gmpLoadedKey === apiKey) {
       return Promise.resolve();
@@ -911,7 +879,6 @@
     });
   }
 
-  // Кнопки телепортації в стрічці 360°
   if (svTeleportList) {
     const presetPoints = [
       {
@@ -981,9 +948,6 @@
     });
   }
 
-  // =========================================================================
-  // 6. НАЛАШТУВАННЯ GOOGLE MAPS API КЛЮЧА
-  // =========================================================================
   const apiDialog = document.getElementById('gmaps-api-dialog');
   const openApiDialogBtn = document.getElementById('open-gmaps-api-modal');
   const closeApiDialogBtn = document.getElementById('close-api-dialog');
@@ -1043,9 +1007,6 @@
     });
   }
 
-  // =========================================================================
-  // 7. ГОЛОВНА ІНТЕРАКТИВНА КАРТА LEAFLET.JS ТА DRAWER
-  // =========================================================================
   const drawer = document.getElementById('place-drawer');
   const drawerCloseBtn = document.getElementById('drawer-close');
   const drawerCategory = document.getElementById('drawer-category');
@@ -1382,13 +1343,11 @@
     });
   }
 
-  // Лічильник локацій у панелі фільтрів
   const allPlacesCountEl = document.getElementById('all-places-count');
   if (allPlacesCountEl) {
     allPlacesCountEl.textContent = String(DATA.places.length);
   }
 
-  // Швидкий список локацій знизу карти
   if (quickStrip) {
     DATA.places.forEach((place) => {
       const btn = document.createElement('button');
@@ -1493,9 +1452,6 @@
     });
   }
 
-  // =========================================================================
-  // 8. ХРОНОЛОГІЯ МІСТА
-  // =========================================================================
   const timelineTablist = document.getElementById('timeline-tablist');
   const tlYear = document.getElementById('tl-year');
   const tlEra = document.getElementById('tl-era');
@@ -1554,9 +1510,6 @@
     renderTimelineEra(0);
   }
 
-  // =========================================================================
-  // 9. МАРШРУТ «КІЦМАНЬ ЗА 1 ДЕНЬ»
-  // =========================================================================
   const routeStepsGrid = document.getElementById('route-steps-grid');
   if (routeStepsGrid && DATA.route) {
     DATA.route.forEach((item) => {
@@ -1600,9 +1553,6 @@
     });
   }
 
-  // =========================================================================
-  // TOAST СПОВІЩЕННЯ
-  // =========================================================================
   function showToast(message, duration = 4500) {
     let container = document.querySelector('.toast-container');
     if (!container) {
@@ -1625,10 +1575,6 @@
     }, duration);
   }
 
-  // =========================================================================
-  // ВІДЕО-ПРЕЗЕНТАЦІЯ КІЦМАНЯ (TIMEPRO.TV)
-  // Надійне відтворення без YouTube Error 153
-  // =========================================================================
   const videoFacade = document.getElementById('video-facade');
   const facadePlayBtn = document.getElementById('facade-play-btn');
   const videoIframeSlot = document.getElementById('video-iframe-slot');
@@ -1640,12 +1586,12 @@
     if (!videoIframeSlot) return;
     videoIframeSlot.hidden = false;
     videoIframeSlot.innerHTML = `
-      <iframe 
-        src="https://www.youtube-nocookie.com/embed/${ytVideoId}?autoplay=1&rel=0&modestbranding=1" 
-        title="Місто Кіцмань – перлина Буковини 🇺🇦" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen 
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/${ytVideoId}?autoplay=1&rel=0&modestbranding=1"
+        title="Місто Кіцмань – перлина Буковини 🇺🇦"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin">
       </iframe>
     `;
@@ -1658,12 +1604,11 @@
     const isFileProtocol = window.location.protocol === 'file:';
 
     if (isFileProtocol) {
-      // На file:/// браузери Chromium блокують YouTube iframe через Error 153 (відсутність HTTP Origin/Referer).
-      // Відкриваємо пряме відео у найвищій 4K Ultra HD якості!
+
       window.open(ytDirectUrl, '_blank', 'noopener,noreferrer');
       showToast('🎬 Відео відкрито на YouTube у 4K Ultra HD!\n💡 Щоб дивитися плеєр всередині сторінки без блокувань, запустіть START_SERVER.bat', 5000);
     } else {
-      // На HTTP / HTTPS монтуємо офіційний вбудований плеєр
+
       mountEmbeddedPlayer();
     }
   }
@@ -1706,7 +1651,6 @@
     });
   }
 
-  // Ініціалізація карти, глибокого посилання ?place=... та стану обраного
   initMap();
   updateFavoritesUI();
 

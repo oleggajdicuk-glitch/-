@@ -1,8 +1,4 @@
-/**
- * Загальна інтерактивність для тематичних підсторінок Go Kitsman
- * (lyceum.html, pysanka.html, ivasyuky.html):
- * мобільне меню, перемикач мови, модалка Обраного, живий пошук.
- */
+
 (function () {
   const DATA = window.KITSMAN_DATA;
   if (!DATA) return;
@@ -33,7 +29,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  // ---------- Мобільне меню та мовний перемикач ----------
   const navToggle = document.getElementById('nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
   if (navToggle && primaryNav) {
@@ -59,7 +54,6 @@
     });
   }
 
-  // ---------- Обране (сердечко в шапці + перехід до карти) ----------
   const favCounterEl = document.getElementById('fav-counter');
   const headerFavBtn = document.getElementById('header-fav-btn');
   const favModal = document.getElementById('fav-modal');
@@ -115,7 +109,6 @@
     closeFavModalBtn.addEventListener('click', () => favModal.close());
   }
 
-  // ---------- Живий пошук (лупа -> перехід на карту або підсторінку) ----------
   const headerSearchBtn = document.getElementById('header-search-btn');
   const searchModal = document.getElementById('search-modal');
   const closeSearchModalBtn = document.getElementById('close-search-modal');
