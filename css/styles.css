@@ -3273,8 +3273,70 @@ a {
   grid-template-columns: repeat(5, 1fr);
 }
 
+.hero-split-cards--six {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.hero-split-cards--six .split-card {
+  padding: 1.05rem 1.15rem;
+}
+
 .heritage-grid--four {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.heritage-grid--five {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.heritage-grid--five > .heritage-card:nth-child(-n+3) {
+  grid-column: span 2;
+}
+
+.heritage-grid--five > .heritage-card:nth-child(n+4) {
+  grid-column: span 3;
+}
+
+.museum-map-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-top: 2rem;
+}
+
+.museum-map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  background-color: var(--bg-milk);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.museum-map-coords {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.museum-map-coords strong {
+  color: var(--text-main);
+}
+
+.museum-map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.museum-inline-map {
+  width: 100%;
+  height: 410px;
+  z-index: 1;
 }
 
 .church-showcase-list {
@@ -3413,12 +3475,44 @@ a {
   }
 }
 
+@media (max-width: 1024px) {
+  .heritage-grid--five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .heritage-grid--five > .heritage-card:nth-child(-n+3),
+  .heritage-grid--five > .heritage-card:nth-child(n+4) {
+    grid-column: auto;
+  }
+
+  .hero-split-cards--six {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.6rem 1rem;
+    gap: 0.6rem;
+    background: rgba(18, 18, 18, 0.65);
+  }
+
+  .hero-split-cards--six .split-card {
+    flex: 0 0 210px;
+    scroll-snap-align: start;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.85rem 1rem;
+  }
+}
+
 @media (max-width: 720px) {
   .heritage-grid--four,
+  .heritage-grid--five,
   .church-photo-grid,
   .church-photo-grid--three,
   .church-photo-grid--single {
     grid-template-columns: 1fr;
+  }
+
+  .museum-inline-map {
+    height: 320px;
   }
 
   .church-showcase {

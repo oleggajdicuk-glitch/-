@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 44'%3E%3Cpath d='M18 0C8.06 0 0 8.06 0 18c0 12.2 18 26 18 26s18-13.8 18-26C36 8.06 27.94 0 18 0z' fill='%231E1E1E'/%3E%3Ccircle cx='18' cy='17' r='5' fill='%23C48B74'/%3E%3C/svg%3E">
+  <title>Кіцманський історико-краєзнавчий музей — Експозиція, фото та карта | Go Kitsman</title>
+  <meta name="description" content="Кіцманський історико-краєзнавчий музей (вул. Незалежності, 50): історія будівлі 1890 р., понад 2500 експонатів, зали В. Івасюка, трипільської кераміки, вишивки, фото та інтерактивна карта.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Go Kitsman — На головну">
+        <span class="brand-pin-wrap" aria-hidden="true">
+          <svg class="brand-pin-icon" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 0C7.611 0 0 7.611 0 17c0 12.3 15.1 23.3 15.7 23.8.38.28.85.42 1.3.42s.92-.14 1.3-.42C18.9 40.3 34 29.3 34 17 34 7.611 26.389 0 17 0z" fill="#1E1E1E"/>
+            <path d="M17 5.5l-4 4.2h2.2V17h3.6V9.7H21L17 5.5z" fill="#FFFFFF"/>
+            <rect x="10.5" y="16.5" width="13" height="6.5" rx="0.5" fill="#FFFFFF"/>
+            <rect x="12" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <rect x="16.1" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <rect x="20.2" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
+            <circle cx="17" cy="12.2" r="1.3" fill="#C48B74"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Go Kitsman</span>
+          <span class="brand-tagline">ОФІЦІЙНИЙ ТУРИСТИЧНИЙ ГІД</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Основна навігація">
+        <ul class="nav-links">
+          <li><a href="index.html#map-explorer" class="nav-link">КАРТА</a></li>
+          <li><a href="lyceum.html" class="nav-link">ЛІЦЕЙ</a></li>
+          <li><a href="museum.html" class="nav-link is-active" aria-current="page">МУЗЕЙ</a></li>
+          <li><a href="pysanka.html" class="nav-link">ДУЕТ «ПИСАНКА»</a></li>
+          <li><a href="ivasyuky.html" class="nav-link">ІВАСЮКИ</a></li>
+          <li><a href="spirituality.html" class="nav-link">ДУХОВНІСТЬ</a></li>
+          <li><a href="index.html#day-route" class="nav-link">МАРШРУТИ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch-dropdown" id="lang-dropdown">
+          <button type="button" class="lang-btn" id="lang-btn" aria-expanded="false" aria-haspopup="listbox">
+            <span>UKR</span>
+            <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+            <li class="is-selected"><button type="button" class="lang-option" data-lang="uk">UKR — Українська</button></li>
+          </ul>
+        </div>
+
+        <button type="button" class="header-action-btn" id="header-fav-btn" aria-label="Збережені локації" title="Збережені пам’ятки">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="fav-badge" id="fav-counter">0</span>
+        </button>
+
+        <button type="button" class="header-action-btn" id="header-search-btn" aria-label="Пошук по порталу" title="Швидкий пошук">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7.5"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Відкрити головне меню">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero" aria-labelledby="museum-title">
+      <div class="subpage-hero-bg" style="background-image: url('images/historical-museum-facade.jpg');"></div>
+      <div class="subpage-hero-overlay"></div>
+      <div class="container subpage-hero-inner">
+        <nav class="breadcrumb" aria-label="Навігаційний шлях">
+          <a href="index.html">Головна</a>
+          <span aria-hidden="true">/</span>
+          <span>Окрема сторінка</span>
+          <span aria-hidden="true">/</span>
+          <span>Краєзнавчий музей</span>
+        </nav>
+        <span class="subpage-kicker">ВУЛ. НЕЗАЛЕЖНОСТІ, 50 • ПАМ’ЯТКА АРХІТЕКТУРИ 1890 РОКУ</span>
+        <h1 id="museum-title" class="subpage-title">Кіцманський історико-краєзнавчий музей</h1>
+        <p class="subpage-lead">
+          Скарбниця пам’яті Кіцманщини у старовинній австрійській будівлі пошти з кованим флюгером «1890»: понад 2500 автентичних експонатів — від трипільської кераміки та буковинських вишиванок до особистих речей Володимира Івасюка та афіш фестивалю «Червона рута».
+        </p>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <div class="container article-layout">
+        <article class="article-prose">
+          <h2>Історія створення та будівля австрійської доби</h2>
+          <p>
+            <strong>Кіцманський історико-краєзнавчий музей</strong> (офіційно — <em>Кіцманський історичний музей</em>, відділ Чернівецького обласного краєзнавчого музею) бере початок ще у <strong>1971 році</strong>, коли в місті заснували музей на громадських засадах. <strong>23 грудня 1982 року</strong> заклад урочисто відкрили як державний відділ Чернівецького обласного краєзнавчого музею (спершу він діяв під назвою «музей дружби народів», а з <strong>1998 року</strong> отримав свою нинішню назву).
+          </p>
+          <p>
+            Заклад розташований у самому серці Кіцманя на <strong>вулиці Незалежності, 50</strong> (в окремих реєстрових документах громади вказується № 48) у старовинній цегляній споруді площею <strong>325 м²</strong>. Цей одноповерховий будинок є пам’яткою архітектури кінця XIX століття — колишнім приміщенням <strong>австрійської пошти</strong>, про рік спорудження якого досі нагадує автентичний металевий флюгер із прорізаною датою <strong>«1890»</strong> на даховій башті.
+          </p>
+
+          <figure class="gallery-figure gallery-figure--wide">
+            <img src="images/historical-museum-facade.jpg" alt="Фасад Кіцманського історико-краєзнавчого музею з баштою на вул. Незалежності, 50">
+            <figcaption>Загальний вигляд будівлі Кіцманського історико-краєзнавчого музею на перехресті з вулицею Т. Шевченка — колишньої пошти кінця XIX ст.</figcaption>
+          </figure>
+
+          <h2>Експозиційні зали та унікальні фонди</h2>
+          <p>
+            Музейна збірка налічує <strong>понад 2500 одиниць зберігання</strong>. Під керівництвом завідувачки <strong>Оксани Савчук</strong> (очолює заклад із 2006 року) експозиція поєднує постійні тематичні зали та змінні мистецькі виставки:
+          </p>
+
+          <div class="info-cards-grid">
+            <div class="info-mini-card">
+              <h4>1. Археологічний та історико-етнографічний зал</h4>
+              <p>Матеріали з історії стародавньої Шипинської землі, розписна кераміка культури Трипілля–Кукутень із поселень Кіцманщини, давні знаряддя праці, ткацтво, взуття та автентичні буковинські вишивані сорочки кінця XIX – початку XX ст.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>2. Меморіальний зал Володимира Івасюка</h4>
+              <p>Перша постійна експозиція пам’яті видатного земляка: шкільні зошити й табелі, світлини дитинства в Кіцмані, сценічний костюм, нотні рукописи та плакати перших конкурсів і фестивалю «Червона рута». Частина зібраних тут матеріалів згодом стала основою музею В. Івасюка в Чернівцях.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>3. Зал Другої світової війни та боротьби УПА</h4>
+              <p>Фронтові листи, особисті речі, військові документи, нагороди та краєзнавчі свідчення про події ХХ століття, український визвольний рух і мешканців Кіцманщини у лавах ОУН та УПА.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>4. Літературно-мистецький та виставковий зали</h4>
+              <p>Розділ про видатних митців Буковини (Юрій Федькович, Ольга Кобилянська, Сидір Воробкевич, Іван Франко, Леся Українка, Іван Миколайчук, Дмитро Гнатюк, дует «Писанка»), а також галерея тимчасових виставок місцевих художників, писанкарів і студентів Вижницького коледжу ім. В. Шкрібляка.</p>
+            </div>
+          </div>
+
+          <blockquote class="article-quote">
+            «Саме у Кіцманському історичному музеї наприкінці 1980-х років було зібрано перші меморіальні реліквії Володимира Івасюка, які поклали початок всеукраїнській музейній пам’яті композитора».
+          </blockquote>
+
+          <h2>Фотогалерея музею та експонатів</h2>
+          <p>
+            Архітектурні деталі історичної будівлі 1890 року, меморіальна зала Володимира Івасюка й фестивалю «Червона рута», а також зразки культури краю з відкритих архівів та інтернет-джерел:
+          </p>
+
+          <div class="gallery-trio" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <figure class="gallery-figure">
+              <img src="images/historical-museum.jpg" alt="Вхідний портал та автентичні дерев’яні двері Кіцманського історичного музею">
+              <figcaption>Історичний вхід до музею та дерев’яні двері колишньої австрійської пошти на вул. Незалежності, 50.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-bashta.jpg" style="object-position: center 15%;" alt="Башта на даху Кіцманського музею з кованим флюгером 1890 року">
+              <figcaption>Ажурна вежа на даху музею зі старовинним флюгером, на якому викарбувано рік «1890».</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/kitsman-museum-expo.jpg" alt="Експозиція пам’яті Володимира Івасюка та фестивалю Червона рута в Кіцманському музеї">
+              <figcaption>Зала Володимира Івасюка: афіші фестивалю «Червона рута» 1988–1989 рр., світлини та сценічний костюм.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-expo-2.jpg" alt="Вітрини з програмою фестивалю Червона рута, нотами та газетними вирізками у музеї">
+              <figcaption>Архівні програми першого фестивалю «Червона рута», партитури й фотографії юного композитора.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/trypillia-ceramic.jpg" alt="Розписна кераміка трипільської культури (традиція Шипинців і Буковини)">
+              <figcaption>Розписна кераміка культури Трипілля–Кукутень — археологічні пам’ятки цього стилю відомі з поселень Кіцманщини.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/bukovina-vyshyvanka.jpg" alt="Автентична буковинська вишивана сорочка початку XX століття">
+              <figcaption>Традиційна буковинська вишита сорочка та зразки ткацтва — гордість етнографічної колекції краю.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <aside class="article-sidebar" aria-label="Візитка Кіцманського історичного музею">
+          <div class="sidebar-card">
+            <h3 class="sidebar-card-title">Візитка музею</h3>
+            <div class="sidebar-kv-list">
+              <div class="sidebar-kv-item">
+                <span>Повна назва</span>
+                <strong>Кіцманський історичний музей (відділ Чернівецького обласного краєзнавчого музею)</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Адреса</span>
+                <strong>вул. Незалежності, 50 (також № 48), м. Кіцмань, 59300</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Будівля й дата</span>
+                <strong>Колишня австрійська пошта • 1890 р. на флюгері башти</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Коли засновано</span>
+                <strong>1971 р. (громадський) • 23.12.1982 р. (державний)</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Площа та фонди</span>
+                <strong>325 м² • 2 500+ експонатів</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Години роботи (довідник)</span>
+                <strong>Вт–Сб: 09:00–17:00 • Вихідні: Нд, Пн</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Контактний телефон</span>
+                <a href="tel:+380955106428">+38 (095) 510-64-28</a>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Завідувачка</span>
+                <strong>Оксана Савчук (з 2006 р.)</strong>
+              </div>
+              <div class="sidebar-kv-item">
+                <span>Координати (GPS)</span>
+                <strong>48.44201, 25.76114</strong>
+              </div>
+            </div>
+            <a href="index.html?place=historical-museum#map-explorer" class="btn btn-primary btn-block">
+              <span>Показати на карті порталу</span>
+            </a>
+          </div>
+
+          <div class="sidebar-card sidebar-card--milk">
+            <h3 class="sidebar-card-title">Поруч із музеєм</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0 0 1rem;">
+              Лише за 100 метрів на захід (вул. Т. Шевченка, 1) розташований <strong>Костел Матері Божої Цариці 1826 року</strong>, а далі на південь уздовж вул. Незалежності — <strong>Свято-Миколаївська церква</strong>.
+            </p>
+            <a href="spirituality.html" class="btn btn-outline btn-block btn-sm">
+              <span>Переглянути храми Кіцманя →</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="subpage-section subpage-section--milk" id="museum-map-section" aria-labelledby="museum-map-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ЛОКАЦІЯ ТА МАРШРУТ • GPS 48.44201, 25.76114</span>
+          <h2 id="museum-map-heading" class="section-title-serif">Кіцманський краєзнавчий музей на карті</h2>
+          <div class="title-accent-line"></div>
+          <p class="section-description">
+            Інтерактивна карта розташування музею на вулиці Незалежності, 50 із найближчими орієнтирами середмістя Кіцманя та швидким переходом до 360° огляду й Google Maps.
+          </p>
+        </div>
+
+        <div class="museum-map-card">
+          <div class="museum-map-toolbar">
+            <div class="museum-map-coords">
+              <strong>Кіцманський історико-краєзнавчий музей</strong> • вул. Незалежності, 50 • 48.44201° N, 25.76114° E
+            </div>
+            <div class="museum-map-controls">
+              <button type="button" class="basemap-btn is-active" data-museum-layer="street" aria-pressed="true">Світла мапа</button>
+              <button type="button" class="basemap-btn" data-museum-layer="satellite" aria-pressed="false">Супутник</button>
+              <a href="index.html?place=historical-museum#map-explorer" class="btn btn-outline btn-sm">Головна карта порталу →</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=48.44201,25.76114" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Google Maps ↗</a>
+            </div>
+          </div>
+          <div id="museum-inline-map" class="museum-inline-map" role="region" aria-label="Інтерактивна карта Кіцманського історико-краєзнавчого музею"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section" aria-labelledby="museum-milestones-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ХРОНІКА МУЗЕЙНОЇ СПРАВИ</span>
+          <h2 id="museum-milestones-heading" class="section-title-serif">Ключові дати музею в Кіцмані</h2>
+          <div class="title-accent-line"></div>
+        </div>
+
+        <div class="milestone-grid">
+          <div class="milestone-card">
+            <span class="milestone-year">1890</span>
+            <h3>Будівля австрійської пошти</h3>
+            <p>Зведення споруди в центрі міста зі збереженою вежею та датою «1890» на металевому флюгері.</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-year">1971</span>
+            <h3>Громадський початок</h3>
+            <p>Заснування краєзнавчого осередку в Кіцмані на громадських засадах за ініціативи ентузіастів краю.</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-year">1982</span>
+            <h3>Відкриття відділу</h3>
+            <p>23 грудня 1982 року музей офіційно відкрив двері як філіал Чернівецького обласного краєзнавчого музею.</p>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-year">1998 – сьогодні</span>
+            <h3>Історичний музей</h3>
+            <p>Із 1998 року заклад носить сучасну назву, приймає виставки та зберігає понад 2500 артефактів краю.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-pages-band" aria-labelledby="related-museum-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="sub-label">ЧИТАЙТЕ ТАКОЖ НА ПОРТАЛІ</span>
+          <h2 id="related-museum-heading" class="section-title-serif">Школа, постаті та святині Кіцманя</h2>
+          <div class="title-accent-line"></div>
+        </div>
+        <div class="heritage-grid heritage-grid--four">
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Освіта краю</span>
+              <h3 class="heritage-card-title">ОЗ «Кіцманський ліцей»</h3>
+              <p class="heritage-card-desc">Чотириповерховий опорний ліцей на вул. Миколайчука, 5 з 3D-моделлю будівлі та шкільною історією.</p>
+              <a href="lyceum.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Народні артисти України</span>
+              <h3 class="heritage-card-title">Фольклорний дует «Писанка»</h3>
+              <p class="heritage-card-desc">Оксана Савчук та Іван Кавацюк: голос Кіцманя, цимбали Буковини й 7 аудіоальбомів у світі.</p>
+              <a href="pysanka.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Батько й син</span>
+              <h3 class="heritage-card-title">Михайло та Володимир Івасюки</h3>
+              <p class="heritage-card-desc">Письменник-фольклорист і видатний композитор на спільній сторінці з інтерактивною 3D-моделлю.</p>
+              <a href="ivasyuky.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+          <article class="heritage-card">
+            <div class="heritage-card-body">
+              <span class="heritage-card-kicker">Храми й святині</span>
+              <h3 class="heritage-card-title">Духовність Кіцманя</h3>
+              <p class="heritage-card-desc">Свято-Миколаївська церква (1876), Костел (1826), храм Юрія Переможця та парафія Петра і Павла УГКЦ.</p>
+              <a href="spirituality.html" class="heritage-card-btn">Перейти до сторінки →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal-dialog" id="fav-modal" aria-labelledby="fav-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="fav-modal-title" class="modal-title">Мої збережені локації</h3>
+        <button type="button" class="modal-close-btn" id="close-fav-modal" aria-label="Закрити">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="fav-empty-msg" class="fav-empty">
+          <p>У вас ще немає збережених місць на карті Кіцманя.</p>
+        </div>
+        <ul class="fav-list" id="fav-items-list"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog" id="search-modal" aria-labelledby="search-modal-title">
+    <div class="modal-content modal-content--search">
+      <div class="modal-header">
+        <h3 id="search-modal-title" class="modal-title">Пошук по Кіцманю</h3>
+        <button type="button" class="modal-close-btn" id="close-search-modal" aria-label="Закрити пошук">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-input-wrap">
+          <input type="search" id="search-input" class="search-input" placeholder="Введіть назву (музей, церква, Івасюк, ліцей...)" autocomplete="off">
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col-brand">
+        <div class="footer-brand">
+          <span class="footer-brand-title">Go Kitsman</span>
+          <span class="footer-brand-sub">Офіційний туристичний гід містом Кіцмань</span>
+        </div>
+        <p class="footer-desc">
+          Кіцманський історико-краєзнавчий музей береже пам’ять краю від трипільських часів до наших днів.
+        </p>
+      </div>
+      <div class="footer-col-links">
+        <h4 class="footer-heading">РОЗДІЛИ ПОРТАЛУ</h4>
+        <ul class="nav-links-footer">
+          <li><a href="index.html">Головна сторінка</a></li>
+          <li><a href="index.html#map-explorer">Інтерактивна карта Кіцманя</a></li>
+          <li><a href="lyceum.html">ОЗ «Кіцманський ліцей»</a></li>
+          <li><a href="museum.html">Краєзнавчий музей</a></li>
+          <li><a href="pysanka.html">Фольклорний дует «Писанка»</a></li>
+          <li><a href="ivasyuky.html">Михайло та Володимир Івасюки</a></li>
+          <li><a href="spirituality.html">Духовність Кіцманя</a></li>
+        </ul>
+      </div>
+      <div class="footer-col-contacts">
+        <h4 class="footer-heading">ДОВІДКА</h4>
+        <p>Кіцманський історичний музей — вул. Незалежності, 50, м. Кіцмань</p>
+        <p>Телефон: +38 (095) 510-64-28 • Вт–Сб 09:00–17:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 Go Kitsman. Усі права захищено.</span>
+        <span>Буковина • Україна</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/subpages.js"></script>
+  <script>
+    (function () {
+      const mapEl = document.getElementById('museum-inline-map');
+      if (!mapEl || typeof window.L === 'undefined') return;
+      const L = window.L;
+      const museumCoords = [48.44201, 25.76114];
+      const mMap = L.map(mapEl, {
+        center: museumCoords,
+        zoom: 16,
+        scrollWheelZoom: false
+      });
+      mMap.once('focus', () => mMap.scrollWheelZoom.enable());
+
+      const streetLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap contributors', maxZoom: 19 }
+      ).addTo(mMap);
+
+      const satLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Tiles &copy; Esri &mdash; Maxar', maxZoom: 19 }
+      );
+
+      const museumIcon = L.divIcon({
+        className: 'kitsman-pin-wrapper',
+        html: '<div class="kitsman-pin-anchor kitsman-pin-anchor--bottom"><span class="kitsman-pin-dot"></span><span class="kitsman-pin kitsman-pin--history is-selected">Кіцманський історико-краєзнавчий музей</span></div>',
+        iconSize: null,
+        iconAnchor: [0, 0]
+      });
+
+      const museumMarker = L.marker(museumCoords, { icon: museumIcon }).addTo(mMap);
+      museumMarker.bindPopup(
+        '<strong>Кіцманський історико-краєзнавчий музей</strong><br>вул. Незалежності, 50 (будівля 1890 р.)<br>Вт–Сб: 09:00–17:00',
+        { offset: [0, -10] }
+      ).openPopup();
+
+      const nearbyPoints = [
+        { coords: [48.44232, 25.75984], label: 'Костел Матері Божої Цариці (1826 р.)' },
+        { coords: [48.44064, 25.76174], label: 'Свято-Миколаївська церква (1876 р.)' },
+        { coords: [48.43959, 25.76151], label: 'Пам’ятник Володимиру Івасюку' }
+      ];
+
+      nearbyPoints.forEach((pt) => {
+        L.circleMarker(pt.coords, {
+          radius: 7,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: '#C48B74',
+          fillOpacity: 0.95
+        }).addTo(mMap).bindTooltip(pt.label, { direction: 'top' });
+      });
+
+      let activeLayer = 'street';
+      document.querySelectorAll('[data-museum-layer]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.museumLayer;
+          if (target === activeLayer) return;
+          if (target === 'satellite') {
+            mMap.removeLayer(streetLayer);
+            satLayer.addTo(mMap);
+          } else {
+            mMap.removeLayer(satLayer);
+            streetLayer.addTo(mMap);
+          }
+          activeLayer = target;
+          document.querySelectorAll('[data-museum-layer]').forEach((b) => {
+            const on = b.dataset.museumLayer === target;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
