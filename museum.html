@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 44'%3E%3Cpath d='M18 0C8.06 0 0 8.06 0 18c0 12.2 18 26 18 26s18-13.8 18-26C36 8.06 27.94 0 18 0z' fill='%231E1E1E'/%3E%3Ccircle cx='18' cy='17' r='5' fill='%23C48B74'/%3E%3C/svg%3E">
-  <title>Кіцманський історико-краєзнавчий музей — Експозиція, фото та карта | Go Kitsman</title>
-  <meta name="description" content="Кіцманський історико-краєзнавчий музей (вул. Незалежності, 50): історія будівлі 1890 р., понад 2500 експонатів, зали В. Івасюка, трипільської кераміки, вишивки, фото та інтерактивна карта.">
-
+  <title>Кіцманський історико-краєзнавчий музей — 10 найцікавіших експонатів, фото та карта | Go Kitsman</title>
+  <meta name="description" content="Кіцманський історико-краєзнавчий музей (вул. Незалежності, 55): 2860 експонатів, уламки ГРАДів зі Сходу України, ткацький верстат «кросна», рояль родини Ростоцьких, особисті речі В. Івасюка, циферблат костелу, грамофон 1940 р. та карта.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -19,13 +18,10 @@
       <a href="index.html" class="brand" aria-label="Go Kitsman — На головну">
         <span class="brand-pin-wrap" aria-hidden="true">
           <svg class="brand-pin-icon" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 0C7.611 0 0 7.611 0 17c0 12.3 15.1 23.3 15.7 23.8.38.28.85.42 1.3.42s.92-.14 1.3-.42C18.9 40.3 34 29.3 34 17 34 7.611 26.389 0 17 0z" fill="#1E1E1E"/>
-            <path d="M17 5.5l-4 4.2h2.2V17h3.6V9.7H21L17 5.5z" fill="#FFFFFF"/>
-            <rect x="10.5" y="16.5" width="13" height="6.5" rx="0.5" fill="#FFFFFF"/>
-            <rect x="12" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
-            <rect x="16.1" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
-            <rect x="20.2" y="18" width="1.8" height="3" rx="0.9" fill="#1E1E1E"/>
-            <circle cx="17" cy="12.2" r="1.3" fill="#C48B74"/>
+            <path d="M17 0C7.611 0 0 7.611 0 17c0 11.45 17 25 17 25s17-13.55 17-25C34 7.611 26.389 0 17 0z" fill="#1E1E1E"/>
+            <path d="M17 8.5c-2.2 2.9-3.6 6.2-3.6 9.5v4.5h7.2V18c0-3.3-1.4-6.6-3.6-9.5z" fill="#FFFFFF"/>
+            <path d="M17 5.2v3.3M15.6 6.5h2.8" stroke="#C48B74" stroke-width="1.3" stroke-linecap="round"/>
+            <rect x="15.3" y="18.2" width="3.4" height="4.3" rx="1.7" fill="#1E1E1E"/>
           </svg>
         </span>
         <span class="brand-text">
@@ -84,7 +80,7 @@
 
   <main>
     <section class="subpage-hero" aria-labelledby="museum-title">
-      <div class="subpage-hero-bg" style="background-image: url('images/historical-museum-facade.jpg');"></div>
+      <div class="subpage-hero-bg" style="background-image: url('images/museum-hero-savchuk.jpg'); background-position: center 25%;"></div>
       <div class="subpage-hero-overlay"></div>
       <div class="container subpage-hero-inner">
         <nav class="breadcrumb" aria-label="Навігаційний шлях">
@@ -94,10 +90,10 @@
           <span aria-hidden="true">/</span>
           <span>Краєзнавчий музей</span>
         </nav>
-        <span class="subpage-kicker">ВУЛ. НЕЗАЛЕЖНОСТІ, 50 • ПАМ’ЯТКА АРХІТЕКТУРИ 1890 РОКУ</span>
+        <span class="subpage-kicker">ВУЛ. НЕЗАЛЕЖНОСТІ, 55 • 2 860 ЕКСПОНАТІВ • 4 КІМНАТИ ТА ВИСТАВКОВА ЗАЛА</span>
         <h1 id="museum-title" class="subpage-title">Кіцманський історико-краєзнавчий музей</h1>
         <p class="subpage-lead">
-          Скарбниця пам’яті Кіцманщини у старовинній австрійській будівлі пошти з кованим флюгером «1890»: понад 2500 автентичних експонатів — від трипільської кераміки та буковинських вишиванок до особистих речей Володимира Івасюка та афіш фестивалю «Червона рута».
+          Краєзнавча скарбниця на вулиці Незалежності, 55 — від уламків сучасної зброї зі Сходу України, старовинних кросен і рояля родини Ростоцьких із Суховерхова до табелів і нагороди «Пісня року» Володимира Івасюка, костельного циферблата й відреставрованого грамофона 1940 року.
         </p>
       </div>
     </section>
@@ -105,133 +101,195 @@
     <section class="subpage-section">
       <div class="container article-layout">
         <article class="article-prose">
-          <h2>Історія створення та будівля австрійської доби</h2>
+          <h2>Оновлений дім музею на вулиці Незалежності, 55</h2>
           <p>
-            <strong>Кіцманський історико-краєзнавчий музей</strong> (офіційно — <em>Кіцманський історичний музей</em>, відділ Чернівецького обласного краєзнавчого музею) бере початок ще у <strong>1971 році</strong>, коли в місті заснували музей на громадських засадах. <strong>23 грудня 1982 року</strong> заклад урочисто відкрили як державний відділ Чернівецького обласного краєзнавчого музею (спершу він діяв під назвою «музей дружби народів», а з <strong>1998 року</strong> отримав свою нинішню назву).
+            <strong>Кіцманський історико-краєзнавчий музей</strong> бере початок у <strong>1969 році</strong> як громадський музей, у <strong>1971 році</strong> отримав звання «Народний», а з <strong>1 січня 1982 року</strong> (відкритий <strong>23 грудня 1982 р.</strong>) став відділом Чернівецького обласного краєзнавчого музею. Тривалий час заклад містився в аварійному старому приміщенні, проте <strong>восени 2016 року</strong> за сприяння Кіцманської міської ради його перемістили у світле відремонтоване приміщення за адресою: <strong>м. Кіцмань, вул. Незалежності, 55</strong>. Із <strong>січня 2022 року</strong> музей перебуває на утриманні Кіцманської громади у структурі комунального закладу «Центр мистецтва, культури та дозвілля».
           </p>
           <p>
-            Заклад розташований у самому серці Кіцманя на <strong>вулиці Незалежності, 50</strong> (в окремих реєстрових документах громади вказується № 48) у старовинній цегляній споруді площею <strong>325 м²</strong>. Цей одноповерховий будинок є пам’яткою архітектури кінця XIX століття — колишнім приміщенням <strong>австрійської пошти</strong>, про рік спорудження якого досі нагадує автентичний металевий флюгер із прорізаною датою <strong>«1890»</strong> на даховій башті.
+            За репортажем видання <strong>«Кіцмань.City»</strong> та розповідями директорки й старшого наукового співробітника музею <strong>Оксани Василівни Савчук</strong> (працює в закладі з 2006 року), у фондах налічується <strong>2 860 експонатів</strong>. Вони розташовані в <strong>чотирьох кімнатах</strong>, а для змінних виставок і творчих презентацій митців краю працює окрема <strong>виставкова зала</strong>.
           </p>
 
           <figure class="gallery-figure gallery-figure--wide">
-            <img src="images/historical-museum-facade.jpg" alt="Фасад Кіцманського історико-краєзнавчого музею з баштою на вул. Незалежності, 50">
-            <figcaption>Загальний вигляд будівлі Кіцманського історико-краєзнавчого музею на перехресті з вулицею Т. Шевченка — колишньої пошти кінця XIX ст.</figcaption>
+            <img src="images/museum-hero-savchuk.jpg" style="object-position: center 22%;" alt="Оксана Савчук демонструє експонат Кіцманського історико-краєзнавчого музею на вул. Незалежності, 55">
+            <figcaption>Директорка та старша наукова співробітниця музею Оксана Савчук знайомить гостей із фондами на вул. Незалежності, 55 (фото: Христина Мельничук / Кіцмань.City).</figcaption>
           </figure>
 
-          <h2>Експозиційні зали та унікальні фонди</h2>
+          <h2>10 найцікавіших експонатів музею (за Кіцмань.City)</h2>
           <p>
-            Музейна збірка налічує <strong>понад 2500 одиниць зберігання</strong>. Під керівництвом завідувачки <strong>Оксани Савчук</strong> (очолює заклад із 2006 року) експозиція поєднує постійні тематичні зали та змінні мистецькі виставки:
+            Видання <strong>«Кіцмань.City»</strong> підготувало добірку з найцікавіших раритетів і тематичних залів, які можна побачити у музеї:
           </p>
 
           <div class="info-cards-grid">
             <div class="info-mini-card">
-              <h4>1. Археологічний та історико-етнографічний зал</h4>
-              <p>Матеріали з історії стародавньої Шипинської землі, розписна кераміка культури Трипілля–Кукутень із поселень Кіцманщини, давні знаряддя праці, ткацтво, взуття та автентичні буковинські вишивані сорочки кінця XIX – початку XX ст.</p>
+              <h4>1. Уламки «ГРАДів» та зброї зі Сходу України</h4>
+              <p>Тубуси від протитанкової зброї, армійські ящики й понівечені уламки «ГРАДів», привезені волонтерами Кіцманщини зі Сходу України.</p>
             </div>
             <div class="info-mini-card">
-              <h4>2. Меморіальний зал Володимира Івасюка</h4>
-              <p>Перша постійна експозиція пам’яті видатного земляка: шкільні зошити й табелі, світлини дитинства в Кіцмані, сценічний костюм, нотні рукописи та плакати перших конкурсів і фестивалю «Червона рута». Частина зібраних тут матеріалів згодом стала основою музею В. Івасюка в Чернівцях.</p>
+              <h4>2. Старовинний ткацький верстат («кросна»)</h4>
+              <p>Верстат кінця XIX – початку XX ст.: нагадує, що Кіцмань був центром килимарства, а версію назви «Коцмань» (грамота 1413 р.) пов’язують зі словом «коц» — килим з овечої шерсті.</p>
             </div>
             <div class="info-mini-card">
-              <h4>3. Зал Другої світової війни та боротьби УПА</h4>
-              <p>Фронтові листи, особисті речі, військові документи, нагороди та краєзнавчі свідчення про події ХХ століття, український визвольний рух і мешканців Кіцманщини у лавах ОУН та УПА.</p>
+              <h4>3. Побут і знаряддя праці кінця XIX – поч. XX ст.</h4>
+              <p>Постоли, дерев’яні чоботи, вугільні праски, гасові ліхтарі, окута залізом скриня з датою «1850», ручні дерев’яні жорна та гончарні вироби.</p>
             </div>
             <div class="info-mini-card">
-              <h4>4. Літературно-мистецький та виставковий зали</h4>
-              <p>Розділ про видатних митців Буковини (Юрій Федькович, Ольга Кобилянська, Сидір Воробкевич, Іван Франко, Леся Українка, Іван Миколайчук, Дмитро Гнатюк, дует «Писанка»), а також галерея тимчасових виставок місцевих художників, писанкарів і студентів Вижницького коледжу ім. В. Шкрібляка.</p>
+              <h4>4. Рояль кінця XIX століття</h4>
+              <p>Старовинний віденський рояль <em>A. Parttart in Wien</em> кінця XIX ст., який передала до музею інтелігентна сім’я Ростоцьких із Суховерхова як сімейну реліквію.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>5. Особисті речі Володимира Івасюка</h4>
+              <p>Сценічний костюм, табелі успішності музичної школи (1957–1958 рр.), робочі зошити, щоденники, автопортрети, портрети батька Михайла Григоровича, власноручні сценарії та нагорода «Пісня року – 1971» («Останкіно»).</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>6. Циферблат годинника з костелу Кіцманя</h4>
+              <p>Металевий циферблат із римо-католицької церкви міста, знятий після приходу більшовиків (весь недіючий механізм досі зберігається на горищі міськради).</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>7. Діючий грамофон 1940 року</h4>
+              <p>Раритетний грамофон 1940 р., знайдений на горищі Кіцманського технікуму (нині фахового коледжу) ПДАТУ; його відремонтували, налаштували, тож із нього знову лунає музика.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>8. Акварелі Володимира Керкевича з Феодосії</h4>
+              <p>Картини аквареллю художника з Феодосії (АР Крим), які в музеї представляють із гордістю та надією: «Крим повернеться до нас, адже Крим — це Україна».</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>9. Зали Другої світової війни, ОУН–УПА та АТО/ООС</h4>
+              <p>Фронтові листи-конверти, форма, зброя, патефон і полотна про Другу світову війну, а в іншій залі — фотогалерея, документи та книги про Українську Повстанську Армію й бойові дії на Сході України.</p>
+            </div>
+            <div class="info-mini-card">
+              <h4>10. Виставкова зала: світлини Р. Островського й митці краю</h4>
+              <p>Рідкісні фото Романа Островського з першого фестивалю «Червона рута» 1988 р. в Кіцмані та фільму в Яремче, родинний архів Івасюків, роботи учнів художньої школи й народних майстринь («Великодній розмай» Аеліти Гайсенюк).</p>
             </div>
           </div>
 
           <blockquote class="article-quote">
-            «Саме у Кіцманському історичному музеї наприкінці 1980-х років було зібрано перші меморіальні реліквії Володимира Івасюка, які поклали початок всеукраїнській музейній пам’яті композитора».
+            «Цікаво, що під час проведення фестивалю «Червона рута» в Кіцмані було заборонено вести фото- і відеозйомку. А Роман Островський спізнився на фестиваль і завдяки цьому зміг зробити цілу галерею рідкісних знімків» — розповідає директорка музею Оксана Савчук.
           </blockquote>
 
-          <h2>Фотогалерея музею та експонатів</h2>
+          <h2>Фотогалерея експонатів музею («Кіцмань.City»)</h2>
           <p>
-            Архітектурні деталі історичної будівлі 1890 року, меморіальна зала Володимира Івасюка й фестивалю «Червона рута», а також зразки культури краю з відкритих архівів та інтернет-джерел:
+            Реальні світлини з експозиційних кімнат та виставкової зали Кіцманського історико-краєзнавчого музею на вулиці Незалежності, 55:
           </p>
 
           <div class="gallery-trio" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
             <figure class="gallery-figure">
-              <img src="images/historical-museum.jpg" alt="Вхідний портал та автентичні дерев’яні двері Кіцманського історичного музею">
-              <figcaption>Історичний вхід до музею та дерев’яні двері колишньої австрійської пошти на вул. Незалежності, 50.</figcaption>
+              <img src="images/museum-grad-debris.jpg" alt="Уламки російських ГРАДів та зброї зі Сходу України в Кіцманському музеї">
+              <figcaption>Експонат №1: уламки «ГРАДів», тубуси та армійський ящик ВОГ-17М, привезені волонтерами Кіцманщини зі Сходу України.</figcaption>
             </figure>
             <figure class="gallery-figure">
-              <img src="images/museum-bashta.jpg" style="object-position: center 15%;" alt="Башта на даху Кіцманського музею з кованим флюгером 1890 року">
-              <figcaption>Ажурна вежа на даху музею зі старовинним флюгером, на якому викарбувано рік «1890».</figcaption>
+              <img src="images/museum-krosna-loom.jpg" alt="Старовинний ткацький верстат кросна кінця XIX — початку XX століття">
+              <figcaption>Експонат №2: старовинний ткацький верстат («кросна») кінця XIX – поч. XX ст., на тлі давніх ікон та вишитого вбрання.</figcaption>
             </figure>
             <figure class="gallery-figure">
-              <img src="images/kitsman-museum-expo.jpg" alt="Експозиція пам’яті Володимира Івасюка та фестивалю Червона рута в Кіцманському музеї">
-              <figcaption>Зала Володимира Івасюка: афіші фестивалю «Червона рута» 1988–1989 рр., світлини та сценічний костюм.</figcaption>
+              <img src="images/museum-ethnography-tools.jpg" alt="Предмети побуту та знаряддя праці кінця XIX — початку XX століття в музеї">
+              <figcaption>Експонат №3: речі побуту жителів Кіцманя — постоли, дерев’яний черевик-довбанка, вугільна праска та гасовий ліхтар.</figcaption>
             </figure>
             <figure class="gallery-figure">
-              <img src="images/museum-expo-2.jpg" alt="Вітрини з програмою фестивалю Червона рута, нотами та газетними вирізками у музеї">
-              <figcaption>Архівні програми першого фестивалю «Червона рута», партитури й фотографії юного композитора.</figcaption>
+              <img src="images/museum-chest-1850.jpg" alt="Старовинна скриня 1850 року та дерев’яні жорна у Кіцманському музеї">
+              <figcaption>Окута залізом скриня з кованим датуванням «1850» та автентичні ручні дерев’яні жорна в етнографічній кімнаті.</figcaption>
             </figure>
             <figure class="gallery-figure">
-              <img src="images/trypillia-ceramic.jpg" alt="Розписна кераміка трипільської культури (традиція Шипинців і Буковини)">
-              <figcaption>Розписна кераміка культури Трипілля–Кукутень — археологічні пам’ятки цього стилю відомі з поселень Кіцманщини.</figcaption>
+              <img src="images/museum-piano-rostotsky.jpg" alt="Віденський рояль кінця XIX століття родини Ростоцьких із Суховерхова">
+              <figcaption>Експонат №4: рояль кінця XIX ст. (A. Parttart in Wien), переданий до музею інтелігентною родиною Ростоцьких із Суховерхова.</figcaption>
             </figure>
             <figure class="gallery-figure">
-              <img src="images/bukovina-vyshyvanka.jpg" alt="Автентична буковинська вишивана сорочка початку XX століття">
-              <figcaption>Традиційна буковинська вишита сорочка та зразки ткацтва — гордість етнографічної колекції краю.</figcaption>
+              <img src="images/museum-ivasyuk-award.jpg" alt="Сценічний піджак Володимира Івасюка та нагорода Пісня року 1971 року">
+              <figcaption>Експонат №5: пам’ятний знак лауреата «Пісні року – 1971» («Останкіно») та сценічний костюм Володимира Івасюка.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-ivasyuk-tabel.jpg" alt="Табель успішності Володимира Івасюка у Кіцманській дитячій музичній школі 1957-1958 н.р.">
+              <figcaption>Табель успішності учня 2 класу Кіцманської дитячої музичної школи Володимира Івасюка (1957/58 н.р., скрипка) та щоденник.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-church-clock.jpg" style="object-fit: contain; background: #181818;" alt="Циферблат годинника з римо-католицької церкви міста Кіцмань">
+              <figcaption>Експонат №6: циферблат старовинного годинника, знятий радянською владою з римо-католицького костелу Кіцманя.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-gramophone-1940.jpg" alt="Відреставрований діючий грамофон 1940 року з горища Кіцманського технікуму">
+              <figcaption>Експонат №7: діючий грамофон 1940 року, знайдений на горищі Кіцманського технікуму (фахового коледжу) ПДАТУ.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-kerkevych-crimea.jpg" alt="Акварель кримського художника Володимира Керкевича з Феодосії">
+              <figcaption>Експонат №8: акварель Володимира Керкевича з Феодосії (АР Крим) у мистецькій колекції музею.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-ww2-hall.jpg" alt="Експозиційна кімната Другої світової війни у Кіцманському музеї">
+              <figcaption>Експонат №9 (зал Другої світової війни): живописні полотна, військові каски, патефон, польовий телефон і друкарська машинка.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-upa-hall.jpg" alt="Зала Української Повстанської Армії та визвольного руху в Кіцманському музеї">
+              <figcaption>Розділ, присвячений борцям ОУН–УПА та українському визвольному руху на Кіцманщині та Буковині.</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-ostrovsky-ruta.jpg" alt="Рідкісна світлина Романа Островського з юним Володимиром Івасюком та Мусею Соколовською">
+              <figcaption>Експонат №10: архівне фото Романа Островського — юний Володимир Івасюк і Муся Соколовська («Червона рута»).</figcaption>
+            </figure>
+            <figure class="gallery-figure">
+              <img src="images/museum-exhibition-rozhmai.jpg" style="object-position: center 20%;" alt="Оксана Савчук під час екскурсії у виставковій залі на виставці Великодній розмай">
+              <figcaption>Виставкова зала музею: екскурсія під час мистецької експозиції майстрині із Суховерхіва Аеліти Гайсенюк «Великодній розмай».</figcaption>
             </figure>
           </div>
         </article>
 
-        <aside class="article-sidebar" aria-label="Візитка Кіцманського історичного музею">
+        <aside class="article-sidebar" aria-label="Візитка Кіцманського історико-краєзнавчого музею">
           <div class="sidebar-card">
             <h3 class="sidebar-card-title">Візитка музею</h3>
             <div class="sidebar-kv-list">
               <div class="sidebar-kv-item">
                 <span>Повна назва</span>
-                <strong>Кіцманський історичний музей (відділ Чернівецького обласного краєзнавчого музею)</strong>
+                <strong>Кіцманський історико-краєзнавчий музей (КЗ «Центр мистецтва, культури та дозвілля» Кіцманської міськради)</strong>
               </div>
               <div class="sidebar-kv-item">
-                <span>Адреса</span>
-                <strong>вул. Незалежності, 50 (також № 48), м. Кіцмань, 59300</strong>
+                <span>Актуальна адреса</span>
+                <strong>вул. Незалежності, 55, м. Кіцмань, 59300</strong>
               </div>
               <div class="sidebar-kv-item">
-                <span>Будівля й дата</span>
-                <strong>Колишня австрійська пошта • 1890 р. на флюгері башти</strong>
+                <span>Переїзд у нову будівлю</span>
+                <strong>Осінь 2016 р. (після аварійного стану старої будівлі)</strong>
               </div>
               <div class="sidebar-kv-item">
                 <span>Коли засновано</span>
-                <strong>1971 р. (громадський) • 23.12.1982 р. (державний)</strong>
+                <strong>1969 р. (громадський) • 1971 р. («Народний») • 1982 р. (відділ ЧОКМ)</strong>
               </div>
               <div class="sidebar-kv-item">
-                <span>Площа та фонди</span>
-                <strong>325 м² • 2 500+ експонатів</strong>
+                <span>Директорка / н. с.</span>
+                <strong>Оксана Василівна Савчук (у музеї з 2006 р.)</strong>
               </div>
               <div class="sidebar-kv-item">
-                <span>Години роботи (довідник)</span>
-                <strong>Вт–Сб: 09:00–17:00 • Вихідні: Нд, Пн</strong>
+                <span>Фонди та приміщення</span>
+                <strong>2 860 експонатів • 4 кімнати та виставкова зала</strong>
               </div>
               <div class="sidebar-kv-item">
-                <span>Контактний телефон</span>
-                <a href="tel:+380955106428">+38 (095) 510-64-28</a>
+                <span>Час роботи (за Кіцмань.City)</span>
+                <strong>09:00–17:00 • Вихідні: неділя, понеділок</strong>
               </div>
               <div class="sidebar-kv-item">
-                <span>Завідувачка</span>
-                <strong>Оксана Савчук (з 2006 р.)</strong>
+                <span>Вартість квитків (за статтею)</span>
+                <strong>Дорослий — 10 грн • Студент. — 7 грн • Дитячий — 5 грн • Екскурсія — 25 грн</strong>
               </div>
               <div class="sidebar-kv-item">
-                <span>Координати (GPS)</span>
-                <strong>48.44201, 25.76114</strong>
+                <span>GPS-координати</span>
+                <strong>48.43871° N, 25.76036° E</strong>
               </div>
             </div>
             <a href="index.html?place=historical-museum#map-explorer" class="btn btn-primary btn-block">
-              <span>Показати на карті порталу</span>
+              <span>Показати музей на карті</span>
+            </a>
+            <a href="https://kitsman.city/articles/32255/10-najcikavishih-eksponativ-kicmanskogo-istoriko-kraeznavchogo-muzeyu" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block btn-sm" style="margin-top: 0.65rem;">
+              <span>Репортаж «Кіцмань.City» ↗</span>
+            </a>
+            <a href="ivasyuky.html" class="btn btn-outline btn-block btn-sm" style="margin-top: 0.65rem;">
+              <span>Сторінка Михайла та Володимира Івасюків →</span>
             </a>
           </div>
 
           <div class="sidebar-card sidebar-card--milk">
-            <h3 class="sidebar-card-title">Поруч із музеєм</h3>
+            <h3 class="sidebar-card-title">Як знайти на Незалежності, 55</h3>
             <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0 0 1rem;">
-              Лише за 100 метрів на захід (вул. Т. Шевченка, 1) розташований <strong>Костел Матері Божої Цариці 1826 року</strong>, а далі на південь уздовж вул. Незалежності — <strong>Свято-Миколаївська церква</strong>.
+              Музей працює у самому центрі Кіцманя за адресою <strong>вул. Незалежності, 55</strong> — поруч із Кіцманською міською радою, пам’ятником Т. Шевченку та Центральною площею.
             </p>
-            <a href="spirituality.html" class="btn btn-outline btn-block btn-sm">
-              <span>Переглянути храми Кіцманя →</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=48.43871,25.76036" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block btn-sm">
+              <span>Відкрити в Google Maps →</span>
             </a>
           </div>
         </aside>
@@ -241,27 +299,26 @@
     <section class="subpage-section subpage-section--milk" id="museum-map-section" aria-labelledby="museum-map-heading">
       <div class="container">
         <div class="section-heading-center">
-          <span class="sub-label">ЛОКАЦІЯ ТА МАРШРУТ • GPS 48.44201, 25.76114</span>
+          <span class="sub-label">ЛОКАЦІЯ НА ВУЛИЦІ НЕЗАЛЕЖНОСТІ, 55</span>
           <h2 id="museum-map-heading" class="section-title-serif">Кіцманський краєзнавчий музей на карті</h2>
           <div class="title-accent-line"></div>
           <p class="section-description">
-            Інтерактивна карта розташування музею на вулиці Незалежності, 50 із найближчими орієнтирами середмістя Кіцманя та швидким переходом до 360° огляду й Google Maps.
+            Інтерактивна мапа розташування музею на вул. Незалежності, 55 із сусідніми орієнтирами центру Кіцманя, міською радою та переходом на головну карту міста.
           </p>
         </div>
 
         <div class="museum-map-card">
           <div class="museum-map-toolbar">
             <div class="museum-map-coords">
-              <strong>Кіцманський історико-краєзнавчий музей</strong> • вул. Незалежності, 50 • 48.44201° N, 25.76114° E
+              <strong>Кіцманський історико-краєзнавчий музей</strong> • вул. Незалежності, 55 • 48.43871° N, 25.76036° E
             </div>
             <div class="museum-map-controls">
               <button type="button" class="basemap-btn is-active" data-museum-layer="street" aria-pressed="true">Світла мапа</button>
               <button type="button" class="basemap-btn" data-museum-layer="satellite" aria-pressed="false">Супутник</button>
               <a href="index.html?place=historical-museum#map-explorer" class="btn btn-outline btn-sm">Головна карта порталу →</a>
-              <a href="https://www.google.com/maps/search/?api=1&query=48.44201,25.76114" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Google Maps ↗</a>
             </div>
           </div>
-          <div id="museum-inline-map" class="museum-inline-map" role="region" aria-label="Інтерактивна карта Кіцманського історико-краєзнавчого музею"></div>
+          <div id="museum-inline-map" class="museum-inline-map" role="region" aria-label="Інтерактивна карта Кіцманського історико-краєзнавчого музею на вул. Незалежності, 55"></div>
         </div>
       </div>
     </section>
@@ -270,30 +327,29 @@
       <div class="container">
         <div class="section-heading-center">
           <span class="sub-label">ХРОНІКА МУЗЕЙНОЇ СПРАВИ</span>
-          <h2 id="museum-milestones-heading" class="section-title-serif">Ключові дати музею в Кіцмані</h2>
+          <h2 id="museum-milestones-heading" class="section-title-serif">Шлях Кіцманського історико-краєзнавчого музею</h2>
           <div class="title-accent-line"></div>
         </div>
-
         <div class="milestone-grid">
           <div class="milestone-card">
-            <span class="milestone-year">1890</span>
-            <h3>Будівля австрійської пошти</h3>
-            <p>Зведення споруди в центрі міста зі збереженою вежею та датою «1890» на металевому флюгері.</p>
+            <span class="milestone-year">1969–1971</span>
+            <h3>Народний музей</h3>
+            <p>Заснований у 1969 році як громадський музей, а 1971 року удостоєний почесного звання «Народний».</p>
           </div>
           <div class="milestone-card">
-            <span class="milestone-year">1971</span>
-            <h3>Громадський початок</h3>
-            <p>Заснування краєзнавчого осередку в Кіцмані на громадських засадах за ініціативи ентузіастів краю.</p>
+            <span class="milestone-year">1982–2006</span>
+            <h3>Відділ обласного музею</h3>
+            <p>З 1982 року діяв як відділ Чернівецького обласного краєзнавчого музею; з 2006 р. в закладі працює Оксана Савчук.</p>
           </div>
           <div class="milestone-card">
-            <span class="milestone-year">1982</span>
-            <h3>Відкриття відділу</h3>
-            <p>23 грудня 1982 року музей офіційно відкрив двері як філіал Чернівецького обласного краєзнавчого музею.</p>
+            <span class="milestone-year">Осінь 2016</span>
+            <h3>Переїзд на Незалежності, 55</h3>
+            <p>Через аварійність старої споруди міська рада допомогла перенести експозиції до оновленого приміщення на вул. Незалежності, 55.</p>
           </div>
           <div class="milestone-card">
-            <span class="milestone-year">1998 – сьогодні</span>
-            <h3>Історичний музей</h3>
-            <p>Із 1998 року заклад носить сучасну назву, приймає виставки та зберігає понад 2500 артефактів краю.</p>
+            <span class="milestone-year">Із 2022 р.</span>
+            <h3>Заклад громади та 2 860 реліквій</h3>
+            <p>Функціонує на утриманні Кіцманської громади у складі «Центру мистецтва, культури та дозвілля» — 4 кімнати й виставкова зала.</p>
           </div>
         </div>
       </div>
@@ -302,40 +358,40 @@
     <section class="related-pages-band" aria-labelledby="related-museum-heading">
       <div class="container">
         <div class="section-heading-center">
-          <span class="sub-label">ЧИТАЙТЕ ТАКОЖ НА ПОРТАЛІ</span>
+          <span class="sub-label">ДАЛІ ПОРТАЛОМ</span>
           <h2 id="related-museum-heading" class="section-title-serif">Школа, постаті та святині Кіцманя</h2>
           <div class="title-accent-line"></div>
         </div>
         <div class="heritage-grid heritage-grid--four">
           <article class="heritage-card">
             <div class="heritage-card-body">
-              <span class="heritage-card-kicker">Освіта краю</span>
+              <span class="heritage-card-kicker">Освітня перлина міста</span>
               <h3 class="heritage-card-title">ОЗ «Кіцманський ліцей»</h3>
-              <p class="heritage-card-desc">Чотириповерховий опорний ліцей на вул. Миколайчука, 5 з 3D-моделлю будівлі та шкільною історією.</p>
+              <p class="heritage-card-desc">Головний опорний заклад освіти громади, його історія, сучасність та інтерактивна 3D-модель.</p>
               <a href="lyceum.html" class="heritage-card-btn">Перейти до сторінки →</a>
             </div>
           </article>
           <article class="heritage-card">
             <div class="heritage-card-body">
-              <span class="heritage-card-kicker">Народні артисти України</span>
+              <span class="heritage-card-kicker">Вокал та буковинські візерунки</span>
               <h3 class="heritage-card-title">Фольклорний дует «Писанка»</h3>
-              <p class="heritage-card-desc">Оксана Савчук та Іван Кавацюк: голос Кіцманя, цимбали Буковини й 7 аудіоальбомів у світі.</p>
+              <p class="heritage-card-desc">Народна артистка України Оксана Савчук та Заслужений артист України Іван Кавацюк із Кіцманя.</p>
               <a href="pysanka.html" class="heritage-card-btn">Перейти до сторінки →</a>
             </div>
           </article>
           <article class="heritage-card">
             <div class="heritage-card-body">
-              <span class="heritage-card-kicker">Батько й син</span>
+              <span class="heritage-card-kicker">Спільна сторінка батька і сина</span>
               <h3 class="heritage-card-title">Михайло та Володимир Івасюки</h3>
-              <p class="heritage-card-desc">Письменник-фольклорист і видатний композитор на спільній сторінці з інтерактивною 3D-моделлю.</p>
+              <p class="heritage-card-desc">Етнограф, письменник, диригент та автор легендарної «Червоної рути» в історії міста.</p>
               <a href="ivasyuky.html" class="heritage-card-btn">Перейти до сторінки →</a>
             </div>
           </article>
           <article class="heritage-card">
             <div class="heritage-card-body">
-              <span class="heritage-card-kicker">Храми й святині</span>
+              <span class="heritage-card-kicker">Сакральні святині громади</span>
               <h3 class="heritage-card-title">Духовність Кіцманя</h3>
-              <p class="heritage-card-desc">Свято-Миколаївська церква (1876), Костел (1826), храм Юрія Переможця та парафія Петра і Павла УГКЦ.</p>
+              <p class="heritage-card-desc">Православні, греко-католицькі та римо-католицька святині Кіцманської землі з реальними світлинами.</p>
               <a href="spirituality.html" class="heritage-card-btn">Перейти до сторінки →</a>
             </div>
           </article>
@@ -367,7 +423,7 @@
       </div>
       <div class="modal-body">
         <div class="search-input-wrap">
-          <input type="search" id="search-input" class="search-input" placeholder="Введіть назву (музей, церква, Івасюк, ліцей...)" autocomplete="off">
+          <input type="search" id="search-input" class="search-input" placeholder="Введіть назву (музей, кросна, рояль, Івасюк, церква...)" autocomplete="off">
         </div>
         <div id="search-results" class="search-results"></div>
       </div>
@@ -382,7 +438,7 @@
           <span class="footer-brand-sub">Офіційний туристичний гід містом Кіцмань</span>
         </div>
         <p class="footer-desc">
-          Кіцманський історико-краєзнавчий музей береже пам’ять краю від трипільських часів до наших днів.
+          Кіцманський історико-краєзнавчий музей на вул. Незалежності, 55 — 2 860 експонатів та жива історія краю.
         </p>
       </div>
       <div class="footer-col-links">
@@ -398,9 +454,9 @@
         </ul>
       </div>
       <div class="footer-col-contacts">
-        <h4 class="footer-heading">ДОВІДКА</h4>
-        <p>Кіцманський історичний музей — вул. Незалежності, 50, м. Кіцмань</p>
-        <p>Телефон: +38 (095) 510-64-28 • Вт–Сб 09:00–17:00</p>
+        <h4 class="footer-heading">МУЗЕЙ У ГРОМАДІ</h4>
+        <p>Кіцманський історико-краєзнавчий музей — вул. Незалежності, 55, м. Кіцмань</p>
+        <p>Вт–Сб: 09:00–17:00 • Чернівецький район, Чернівецька область</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -411,78 +467,78 @@
     </div>
   </footer>
 
-  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="js/data.js"></script>
   <script src="js/subpages.js"></script>
   <script>
     (function () {
       const mapEl = document.getElementById('museum-inline-map');
-      if (!mapEl || typeof window.L === 'undefined') return;
-      const L = window.L;
-      const museumCoords = [48.44201, 25.76114];
-      const mMap = L.map(mapEl, {
-        center: museumCoords,
-        zoom: 16,
+      if (!mapEl || typeof L === 'undefined') return;
+
+      const coords = [48.43871, 25.76036];
+      const map = L.map(mapEl, {
+        center: coords,
+        zoom: 17,
+        zoomControl: true,
         scrollWheelZoom: false
       });
-      mMap.once('focus', () => mMap.scrollWheelZoom.enable());
 
-      const streetLayer = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-        { attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap contributors', maxZoom: 19 }
-      ).addTo(mMap);
-
-      const satLayer = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        { attribution: 'Tiles &copy; Esri &mdash; Maxar', maxZoom: 19 }
-      );
-
-      const museumIcon = L.divIcon({
-        className: 'kitsman-pin-wrapper',
-        html: '<div class="kitsman-pin-anchor kitsman-pin-anchor--bottom"><span class="kitsman-pin-dot"></span><span class="kitsman-pin kitsman-pin--history is-selected">Кіцманський історико-краєзнавчий музей</span></div>',
-        iconSize: null,
-        iconAnchor: [0, 0]
+      const streetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap contributors',
+        maxZoom: 19
       });
 
-      const museumMarker = L.marker(museumCoords, { icon: museumIcon }).addTo(mMap);
-      museumMarker.bindPopup(
-        '<strong>Кіцманський історико-краєзнавчий музей</strong><br>вул. Незалежності, 50 (будівля 1890 р.)<br>Вт–Сб: 09:00–17:00',
-        { offset: [0, -10] }
+      const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Maxar, Earthstar Geographics',
+        maxZoom: 19
+      });
+
+      streetLayer.addTo(map);
+
+      const museumPin = L.marker(coords, {
+        icon: L.divIcon({
+          className: 'kitsman-marker-wrapper',
+          html: '<div class="kitsman-pin-anchor kitsman-pin-anchor--bottom"><span class="kitsman-pin-dot"></span><span class="kitsman-pin kitsman-pin--history is-selected">Кіцманський історико-краєзнавчий музей</span></div>',
+          iconSize: [14, 14],
+          iconAnchor: [7, 7]
+        })
+      }).addTo(map);
+
+      museumPin.bindPopup(
+        '<strong>Кіцманський історико-краєзнавчий музей</strong><br>вул. Незалежності, 55 • 2 860 експонатів<br>09:00–17:00 (Нд, Пн — вихідні)',
+        { offset: [0, -8] }
       ).openPopup();
 
       const nearbyPoints = [
-        { coords: [48.44232, 25.75984], label: 'Костел Матері Божої Цариці (1826 р.)' },
-        { coords: [48.44064, 25.76174], label: 'Свято-Миколаївська церква (1876 р.)' },
-        { coords: [48.43959, 25.76151], label: 'Пам’ятник Володимиру Івасюку' }
+        { pos: [48.43867, 25.76107], label: 'Кіцманська міська рада (вул. Незалежності, 57)' },
+        { pos: [48.43959, 25.76151], label: 'Пам’ятник Володимиру Івасюку' },
+        { pos: [48.44064, 25.76174], label: 'Свято-Миколаївська церква (1876 р.)' }
       ];
 
       nearbyPoints.forEach((pt) => {
-        L.circleMarker(pt.coords, {
-          radius: 7,
-          color: '#FFFFFF',
+        L.circleMarker(pt.pos, {
+          radius: 5,
+          color: '#0d0d0d',
           weight: 2,
-          fillColor: '#C48B74',
+          fillColor: '#ffffff',
           fillOpacity: 0.95
-        }).addTo(mMap).bindTooltip(pt.label, { direction: 'top' });
+        }).addTo(map).bindTooltip(pt.label, { direction: 'top', offset: [0, -6] });
       });
 
-      let activeLayer = 'street';
       document.querySelectorAll('[data-museum-layer]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const target = btn.dataset.museumLayer;
-          if (target === activeLayer) return;
-          if (target === 'satellite') {
-            mMap.removeLayer(streetLayer);
-            satLayer.addTo(mMap);
+          const mode = btn.getAttribute('data-museum-layer');
+          if (mode === 'satellite') {
+            if (map.hasLayer(streetLayer)) map.removeLayer(streetLayer);
+            if (!map.hasLayer(satLayer)) satLayer.addTo(map);
           } else {
-            mMap.removeLayer(satLayer);
-            streetLayer.addTo(mMap);
+            if (map.hasLayer(satLayer)) map.removeLayer(satLayer);
+            if (!map.hasLayer(streetLayer)) streetLayer.addTo(map);
           }
-          activeLayer = target;
           document.querySelectorAll('[data-museum-layer]').forEach((b) => {
-            const on = b.dataset.museumLayer === target;
-            b.classList.toggle('is-active', on);
-            b.setAttribute('aria-pressed', String(on));
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
           });
         });
       });
