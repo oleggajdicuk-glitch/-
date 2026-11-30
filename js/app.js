@@ -249,8 +249,8 @@
 
   function getFavoriteIds() {
     try {
-      const data = localStorage.getItem(FAV_STORAGE_KEY);
-      return data ? JSON.parse(data) : [];
+      const data = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || '[]');
+      return Array.isArray(data) ? data.filter((id) => Boolean(getPlaceById(id))) : [];
     } catch {
       return [];
     }
@@ -420,6 +420,13 @@
         badge: 'Сторінка',
         href: 'ivasyuky.html',
         keywords: 'михайло івасюк володимир івасюк червона рута родина письменник композитор колискова'
+      },
+      {
+        title: 'Окрема сторінка: Духовність Кіцманя — храми та святині',
+        subtitle: 'Свято-Миколаївська церква (1876), Костел (1826), храм Юрія Переможця, парафія Петра і Павла УГКЦ',
+        badge: 'Сторінка',
+        href: 'spirituality.html',
+        keywords: 'духовність церква церкви храм костел миколаївська юрія переможця георгія петра і павла угкц пцу ркц релігія святині лужани'
       }
     ].filter((sp) => {
       const hay = `${sp.title} ${sp.subtitle} ${sp.keywords}`.toLowerCase();
